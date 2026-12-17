@@ -1,0 +1,313 @@
+{
+  "id": "bsaa",
+  "query": "What is the BSAA and how was it formed?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 12,
+      "detail": "entities: BSAA"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 125,
+      "detail": "16 nodes · 16 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 81,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 176,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 2,
+      "detail": "2,791 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2292,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"BSAA\"]",
+    "rerank": [
+      {
+        "title": "Bioterrorism Security Assessment Alliance",
+        "section": "Overview",
+        "score": 0.93,
+        "kept": true
+      },
+      {
+        "title": "Bioterrorism Security Assessment Alliance",
+        "section": "History",
+        "score": 0.88,
+        "kept": true
+      },
+      {
+        "title": "Bioterrorism Security Assessment Alliance",
+        "section": "History",
+        "score": 0.69,
+        "kept": true
+      },
+      {
+        "title": "Chris Redfield",
+        "section": "Founding of the BSAA",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Federation of Pharmaceutical Companies",
+        "section": "Overview",
+        "score": 0.21,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **Bioterrorism Security Assessment Alliance (BSAA)** is an international counter-bioterrorism force sanctioned by the **United Nations**. It was formed to deal with the bioweapons left behind by Umbrella's fall.\n\n**Formation.** After Raccoon City's destruction, Umbrella collapsed, and its staff began selling prototype B.O.W.s to criminal groups and terrorists. In **2004**, **Chris Redfield**, **Jill Valentine** and nine other veterans, known as the \"Original Eleven\", founded the BSAA as a private anti-bioterrorism agency. It was funded by the **Federation of Pharmaceutical Companies**.\n\n**Becoming global.** The BSAA later came under UN oversight, though private funding continued. It became the world's leading counter-bioterrorism organisation after the **Federal Bioterrorism Commission** was dissolved. Operations run through regional branches, with Special Operations Agents and SOU combat teams.\n\n**Key operations:**\n- **2006**: Chris and Jill raid the **Spencer Estate**, which leads to Jill's disappearance.\n- **2009**: the **Kijuju** operation in Africa, where Chris and **Sheva Alomar** stop **Albert Wesker** and the Uroboros plan.\n- **2013**: the global C-virus attacks, with Chris's unit alongside **Piers Nivans**.\n\nBarry Burton and Rebecca Chambers also served with the organisation, so S.T.A.R.S.'s survivors effectively became the BSAA's core.",
+  "sources": [
+    {
+      "entity_id": "organization-bioterrorism-security-assessment-alliance",
+      "title": "Bioterrorism Security Assessment Alliance",
+      "section": "Overview",
+      "snippet": "It was formed during the War on Terror, by Chris Redfield, Jill Valentine and nine other members.",
+      "source_url": "https://residentevil.fandom.com/wiki/Bioterrorism_Security_Assessment_Alliance",
+      "score": 0.93
+    },
+    {
+      "entity_id": "organization-bioterrorism-security-assessment-alliance",
+      "title": "Bioterrorism Security Assessment Alliance",
+      "section": "History",
+      "snippet": "Originally founded in 2004 and funded by the Federation of Pharmaceutical Companies as a private anti-bioterrorist agency, it would eventually come under the UN's jurisdictional oversight,…",
+      "source_url": "https://residentevil.fandom.com/wiki/Bioterrorism_Security_Assessment_Alliance",
+      "score": 0.88
+    },
+    {
+      "entity_id": "organization-bioterrorism-security-assessment-alliance",
+      "title": "Bioterrorism Security Assessment Alliance",
+      "section": "History",
+      "snippet": "The BSAA became the world's leading counter-bioterrorism organization under the auspices of the UN after the disbandment of the Federal Bioterrorism Commission.",
+      "source_url": "https://residentevil.fandom.com/wiki/Bioterrorism_Security_Assessment_Alliance",
+      "score": 0.69
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-federation-of-pharmaceutical-companies",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Federation of Pharmaceutical Companies",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-united-nations",
+        "labels": [
+          "Organization"
+        ],
+        "name": "United Nations",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-federal-bioterrorism-commission",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Federal Bioterrorism Commission",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-barry-burton",
+        "labels": [
+          "Character"
+        ],
+        "name": "Barry Burton",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-rebecca-chambers",
+        "labels": [
+          "Character"
+        ],
+        "name": "Rebecca Chambers",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sheva-alomar",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sheva Alomar",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-piers-nivans",
+        "labels": [
+          "Character"
+        ],
+        "name": "Piers Nivans",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-oswell-e-spencer",
+        "labels": [
+          "Character"
+        ],
+        "name": "Oswell E. Spencer",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-kijuju",
+        "labels": [
+          "Location"
+        ],
+        "name": "Kijuju",
+        "entity_type": "location"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-6",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 6",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-barry-burton",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-rebecca-chambers",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-piers-nivans",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "organization-federation-of-pharmaceutical-companies",
+        "type": "MENTIONS",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "organization-bioterrorism-security-assessment-alliance",
+        "type": "MENTIONS",
+        "target": "organization-united-nations"
+      },
+      {
+        "source": "organization-federal-bioterrorism-commission",
+        "type": "MENTIONS",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "organization-bioterrorism-security-assessment-alliance",
+        "type": "MENTIONS",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MENTIONS",
+        "target": "character-oswell-e-spencer"
+      },
+      {
+        "source": "organization-bioterrorism-security-assessment-alliance",
+        "type": "LOCATED_IN",
+        "target": "location-kijuju"
+      },
+      {
+        "source": "organization-bioterrorism-security-assessment-alliance",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "organization-bioterrorism-security-assessment-alliance",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      }
+    ]
+  }
+}

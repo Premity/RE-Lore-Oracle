@@ -1,0 +1,1 @@
+{"nodes":[{"id":"location-fungal-root","labels":["Location"],"name":"Fungal Root","entity_type":"location"},{"id":"virus-mold","labels":["Virus"],"name":"Mold","entity_type":"virus"}],"edges":[{"source":"virus-mold","type":"MENTIONS","target":"location-fungal-root"}]}

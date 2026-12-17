@@ -1,0 +1,294 @@
+{
+  "id": "ashford-twins",
+  "query": "Who are the Ashford twins?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 10,
+      "detail": "entities: Ashford"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 100,
+      "detail": "13 nodes · 17 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 59,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 141,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "2,767 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2341,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Ashford\"]",
+    "rerank": [
+      {
+        "title": "Alexia Ashford",
+        "section": "Early life",
+        "score": 0.91,
+        "kept": true
+      },
+      {
+        "title": "Alexia Ashford",
+        "section": "Awakening (1998)",
+        "score": 0.83,
+        "kept": true
+      },
+      {
+        "title": "Alfred Ashford",
+        "section": "Overview",
+        "score": 0.78,
+        "kept": true
+      },
+      {
+        "title": "T-Veronica Virus",
+        "section": "Virus traits",
+        "score": 0.28,
+        "kept": false
+      },
+      {
+        "title": "Alexander Ashford, 6th Earl Ashford",
+        "section": "Biography",
+        "score": 0.19,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Alexia** and **Alfred Ashford** were the last heirs of the Ashford family, one of Umbrella's three founding houses. They were the main antagonists of **Resident Evil CODE: Veronica**.\n\n**Born from a project.** The twins were born in **1971** through **Project CODE: Veronica**, a secret genetics programme run by their father, **Alexander Ashford**. It used DNA from their celebrated ancestor **Veronica Ashford** in an attempt to restore the family's genius and standing.\n\n**Alexia.** She was a prodigy who became a lead researcher at Umbrella's **Antarctic Base** while still a child. Studying a retrovirus found in queen ants, she created the **t-Veronica virus**, which mutates the host without destroying its intelligence. In 1983 she tested it on her father, then infected herself and entered cryogenic sleep for **15 years** so the virus could bond safely.\n\n**Alfred.** Unstable and devoted to his sister, he ran Umbrella's prison on **Rockfort Island** and imitated her when she was gone.\n\n**1998.** Rockfort fell to an outbreak caused by an attack from an Umbrella rival. Prisoner **Claire Redfield** escaped, and the mortally wounded Alfred woke Alexia before he died. Alexia emerged in December 1998, mutated into her \"Queen\" form, and was finally defeated by **Chris Redfield** in Antarctica.",
+  "sources": [
+    {
+      "entity_id": "character-alexia-ashford",
+      "title": "Alexia Ashford",
+      "section": "Early life",
+      "snippet": "Alexia and her brother Alfred, the future 7th Earl Ashford, were born in 1971 to an unnamed surrogate mother as part of Project CODE: Veronica.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alexia_Ashford",
+      "score": 0.91
+    },
+    {
+      "entity_id": "character-alexia-ashford",
+      "title": "Alexia Ashford",
+      "section": "Awakening (1998)",
+      "snippet": "Awakening (1998). 15 years later, in December 1998, Alexia awoke to see her dying brother who had activated the thawing process mere moments before his death.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alexia_Ashford",
+      "score": 0.83
+    },
+    {
+      "entity_id": "character-alfred-ashford",
+      "title": "Alfred Ashford",
+      "section": "Overview",
+      "snippet": "Lord Ashford was the final governor of Rockfort Island, having overseen the exodus of the islanders and installation of a prison camp for enemies of the Umbrella Corporation.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alfred_Ashford",
+      "score": 0.78
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-alexia-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Alexia Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-alfred-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Alfred Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-alexander-ashford-6th-earl-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Alexander Ashford, 6th Earl Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-veronica-ashford-1st-countess-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Veronica Ashford, 1st Countess Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "virus-t-veronica-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "T-Veronica Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "location-rockfort-island",
+        "labels": [
+          "Location"
+        ],
+        "name": "Rockfort Island",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-antarctic-base",
+        "labels": [
+          "Location"
+        ],
+        "name": "Antarctic Base",
+        "entity_type": "location"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-steve-burnside",
+        "labels": [
+          "Character"
+        ],
+        "name": "Steve Burnside",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-code-veronica",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil CODE:Veronica",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-alexia-ashford",
+        "type": "MENTIONS",
+        "target": "character-alfred-ashford"
+      },
+      {
+        "source": "character-alfred-ashford",
+        "type": "MENTIONS",
+        "target": "character-alexia-ashford"
+      },
+      {
+        "source": "character-alexander-ashford-6th-earl-ashford",
+        "type": "MENTIONS",
+        "target": "character-alexia-ashford"
+      },
+      {
+        "source": "character-alexia-ashford",
+        "type": "MENTIONS",
+        "target": "character-veronica-ashford-1st-countess-ashford"
+      },
+      {
+        "source": "character-alexia-ashford",
+        "type": "INFECTED_WITH",
+        "target": "virus-t-veronica-virus"
+      },
+      {
+        "source": "character-alexander-ashford-6th-earl-ashford",
+        "type": "INFECTED_WITH",
+        "target": "virus-t-veronica-virus"
+      },
+      {
+        "source": "character-steve-burnside",
+        "type": "INFECTED_WITH",
+        "target": "virus-t-veronica-virus"
+      },
+      {
+        "source": "virus-t-veronica-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-alfred-ashford",
+        "type": "LOCATED_IN",
+        "target": "location-rockfort-island"
+      },
+      {
+        "source": "character-alexia-ashford",
+        "type": "LOCATED_IN",
+        "target": "location-antarctic-base"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-alfred-ashford"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-alexia-ashford"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "ENCOUNTERS",
+        "target": "character-alexia-ashford"
+      },
+      {
+        "source": "character-alexia-ashford",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "character-alfred-ashford",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "location-rockfort-island",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "location-antarctic-base",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-code-veronica"
+      }
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "id": "jill-appearance",
+  "query": "What does Jill Valentine look like across the games?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 8,
+      "detail": "entities: Jill Valentine"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 90,
+      "detail": "11 nodes · 12 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 84,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 125,
+      "detail": "2 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 120,
+      "detail": "7 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "2,701 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2390,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Jill Valentine\"]",
+    "rerank": [
+      {
+        "title": "Jill Valentine",
+        "section": "Under Albert Wesker's control (2006-2009)",
+        "score": 0.88,
+        "kept": true
+      },
+      {
+        "title": "Jill Valentine",
+        "section": "Raid on the Spencer Estate (2006)",
+        "score": 0.74,
+        "kept": true
+      },
+      {
+        "title": "Resident Evil 3: Nemesis",
+        "section": "Gameplay",
+        "score": 0.26,
+        "kept": false
+      },
+      {
+        "title": "Special Tactics and Rescue Service",
+        "section": "Uniforms",
+        "score": 0.18,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Jill Valentine's** look follows her career, from S.T.A.R.S. officer to BSAA veteran.\n\n- **Resident Evil (1996)** and the **2002 remake**: her S.T.A.R.S. Alpha Team uniform, a blue beret, shoulder pads and a tactical vest. The remake gave the outfit a darker, more realistic finish.\n- **Resident Evil 3: Nemesis (1999)**: off duty when the outbreak hits, she wears a blue tube top, a black miniskirt and boots, with a white sweater tied at her waist. It became her most recognisable look.\n- **Resident Evil 3 (2020)**: the remake keeps the colours but makes the outfit practical: a blue tank top, black cargo trousers and a utility harness.\n- **Resident Evil 5 (2009)**: in flashbacks she wears BSAA tactical gear. In the present day she appears in a skin-tight **battle suit** with a **P30** injector on her chest. Long medical stasis under **Albert Wesker** had turned her hair blonde and her skin pale.\n- **Resident Evil: Revelations (2012)**: a BSAA diving suit for operations aboard the *Queen Zenobia*.\n\nApart from her years under Wesker's control, she keeps the short brown hair and the field-ready, practical style that mark her as a S.T.A.R.S. original.",
+  "sources": [
+    {
+      "entity_id": "character-jill-valentine",
+      "title": "Jill Valentine",
+      "section": "Under Albert Wesker's control (2006-2009)",
+      "snippet": "In her medically induced stasis, Valentine's hair became blonde and skin whitened.",
+      "source_url": "https://residentevil.fandom.com/wiki/Jill_Valentine",
+      "score": 0.88
+    },
+    {
+      "entity_id": "character-jill-valentine",
+      "title": "Jill Valentine",
+      "section": "Raid on the Spencer Estate (2006)",
+      "snippet": "Wesker desired her for further scientific use, and made her a test subject for the P30 Project, a counterpart to Tricell's Plaga Project, which intended to create super soldiers with enhanced…",
+      "source_url": "https://residentevil.fandom.com/wiki/Jill_Valentine",
+      "score": 0.74
+    }
+  ],
+  "images": [
+    {
+      "image_id": "jill-re1-concept",
+      "path": "demo/images/jill-re1-concept.webp",
+      "caption": "Concept art · Resident Evil (1996)"
+    },
+    {
+      "image_id": "jill-remake-2002",
+      "path": "demo/images/jill-remake-2002.webp",
+      "caption": "S.T.A.R.S. uniform · Resident Evil (2002)"
+    },
+    {
+      "image_id": "jill-re3-1999",
+      "path": "demo/images/jill-re3-1999.webp",
+      "caption": "Tube top outfit · Resident Evil 3: Nemesis (1999)"
+    },
+    {
+      "image_id": "jill-re3-2020",
+      "path": "demo/images/jill-re3-2020.webp",
+      "caption": "Resident Evil 3 (2020)"
+    },
+    {
+      "image_id": "jill-re5-bsaa",
+      "path": "demo/images/jill-re5-bsaa.webp",
+      "caption": "BSAA gear · Resident Evil 5 (2009)"
+    },
+    {
+      "image_id": "jill-re5-battlesuit",
+      "path": "demo/images/jill-re5-battlesuit.webp",
+      "caption": "Battle suit with P30 device · Resident Evil 5"
+    },
+    {
+      "image_id": "jill-revelations",
+      "path": "demo/images/jill-revelations.webp",
+      "caption": "BSAA diving suit · Resident Evil: Revelations (2012)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-special-tactics-and-rescue-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Special Tactics and Rescue Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "enemy-nemesis-t-type",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Nemesis-T Type",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "game-resident-evil-1996-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (1996 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (2002)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-nemesis",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3: Nemesis",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-2020",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3 (2020)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-revelations",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Revelations",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-nemesis"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-2020"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-revelations"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "ENCOUNTERS",
+        "target": "enemy-nemesis-t-type"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MENTIONS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      }
+    ]
+  }
+}

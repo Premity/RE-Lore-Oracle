@@ -1,0 +1,11 @@
+{
+ "id": "enemy-licker",
+ "title": "Licker",
+ "summary": "Lickers are an irregular mutant resulting from a rare secondary metamorphosis of Zombies infected with an unnamed variant of the ε strain.",
+ "section": "Overview",
+ "url": "https://residentevil.fandom.com/wiki/Licker",
+ "image": {
+  "path": "demo/images/licker-re2-2019.webp",
+  "caption": "Resident Evil 2 (2019)"
+ }
+}

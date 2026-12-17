@@ -1,0 +1,359 @@
+{
+  "id": "claire-redfield",
+  "query": "Who is Claire Redfield and what does she look like?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 14,
+      "detail": "entities: Claire Redfield"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 125,
+      "detail": "16 nodes · 17 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 49,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 139,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 112,
+      "detail": "7 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "3,725 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2233,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Claire Redfield\"]",
+    "rerank": [
+      {
+        "title": "Claire Redfield",
+        "section": "Overview",
+        "score": 0.91,
+        "kept": true
+      },
+      {
+        "title": "Claire Redfield",
+        "section": "Raccoon City Incident (1998)",
+        "score": 0.84,
+        "kept": true
+      },
+      {
+        "title": "Claire Redfield",
+        "section": "Rockfort Island Incident (1998)",
+        "score": 0.77,
+        "kept": true
+      },
+      {
+        "title": "TerraSave",
+        "section": "Overview",
+        "score": 0.26,
+        "kept": false
+      },
+      {
+        "title": "Sherry Birkin",
+        "section": "Biography",
+        "score": 0.2,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Claire Redfield** is Chris Redfield's younger sister. She's a college student turned survivor who became one of the series' most dedicated rescuers.\n\n**Raccoon City (1998).** A motorcycle enthusiast at university, she rode into **Raccoon City** in late September 1998 looking for her missing brother. She arrived in the middle of the outbreak. With **Leon S. Kennedy** she escaped, protecting young **Sherry Birkin** throughout.\n\n**Rockfort Island.** Still searching for Chris, she infiltrated **Umbrella's Paris laboratory** in December 1998 and was captured. She was shipped to Umbrella's prison on **Rockfort Island** just as Wesker's forces attacked it. She escaped with fellow prisoner **Steve Burnside** and survived the **Ashford twins** in Antarctica.\n\n**TerraSave.** She later joined the human rights group **TerraSave** and kept walking into outbreaks: Harvardville airport (2005), Penamstan (2006), and Sein Island (2011) alongside **Moira Burton**.\n\n**Her look:**\n- **Resident Evil 2 (1998)**: a red-and-pink biker vest, cycling shorts and boots.\n- **RE2 (2019)**: a red leather biker jacket and jeans.\n- **CODE: Veronica**: a cropped red vest and jeans, built for running.\n- **Degeneration** and **Revelations 2**: a more professional TerraSave look, including a brown leather jacket.\n- **Infinite Darkness** and **Death Island**: a red jacket, a nod to her original colours.",
+  "sources": [
+    {
+      "entity_id": "character-claire-redfield",
+      "title": "Claire Redfield",
+      "section": "Overview",
+      "snippet": "Claire Redfield (クレア・レッドフィールド, Kurea Reddofīrudo) is a current member of the human rights organization, TerraSave.",
+      "source_url": "https://residentevil.fandom.com/wiki/Claire_Redfield",
+      "score": 0.91
+    },
+    {
+      "entity_id": "character-claire-redfield",
+      "title": "Claire Redfield",
+      "section": "Raccoon City Incident (1998)",
+      "snippet": "After weeks of not hearing from her brother, Redfield left her college in late September for Raccoon City to check on him.",
+      "source_url": "https://residentevil.fandom.com/wiki/Claire_Redfield",
+      "score": 0.84
+    },
+    {
+      "entity_id": "character-claire-redfield",
+      "title": "Claire Redfield",
+      "section": "Rockfort Island Incident (1998)",
+      "snippet": "Believing him to be at Umbrella Europe's Paris Laboratory, she infiltrated the facility in December but was captured by its security forces.",
+      "source_url": "https://residentevil.fandom.com/wiki/Claire_Redfield",
+      "score": 0.77
+    }
+  ],
+  "images": [
+    {
+      "image_id": "claire-re2-1998",
+      "path": "demo/images/claire-re2-1998.webp",
+      "caption": "Biker outfit · Resident Evil 2 (1998)"
+    },
+    {
+      "image_id": "claire-re2-2019",
+      "path": "demo/images/claire-re2-2019.webp",
+      "caption": "Resident Evil 2 (2019)"
+    },
+    {
+      "image_id": "claire-code-veronica",
+      "path": "demo/images/claire-code-veronica.webp",
+      "caption": "Resident Evil CODE: Veronica (2000)"
+    },
+    {
+      "image_id": "claire-degeneration",
+      "path": "demo/images/claire-degeneration.webp",
+      "caption": "TerraSave · Resident Evil: Degeneration (2008)"
+    },
+    {
+      "image_id": "claire-revelations-2",
+      "path": "demo/images/claire-revelations-2.webp",
+      "caption": "Resident Evil: Revelations 2 (2015)"
+    },
+    {
+      "image_id": "claire-infinite-darkness",
+      "path": "demo/images/claire-infinite-darkness.webp",
+      "caption": "Resident Evil: Infinite Darkness (2021)"
+    },
+    {
+      "image_id": "claire-death-island",
+      "path": "demo/images/claire-death-island.webp",
+      "caption": "Resident Evil: Death Island (2023)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sherry-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sherry Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-steve-burnside",
+        "labels": [
+          "Character"
+        ],
+        "name": "Steve Burnside",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-moira-burton",
+        "labels": [
+          "Character"
+        ],
+        "name": "Moira Burton",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-alfred-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Alfred Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-terrasave",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TerraSave",
+        "entity_type": "organization"
+      },
+      {
+        "id": "location-rockfort-island",
+        "labels": [
+          "Location"
+        ],
+        "name": "Rockfort Island",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-code-veronica",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil CODE:Veronica",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-degeneration",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Degeneration",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-revelations-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Revelations 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-infinite-darkness",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Infinite Darkness",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-degeneration"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-revelations-2"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-infinite-darkness"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-terrasave"
+      },
+      {
+        "source": "character-moira-burton",
+        "type": "MEMBER_OF",
+        "target": "organization-terrasave"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MENTIONS",
+        "target": "character-chris-redfield"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MENTIONS",
+        "target": "character-leon-scott-kennedy"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MENTIONS",
+        "target": "character-sherry-birkin"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MENTIONS",
+        "target": "character-steve-burnside"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-alfred-ashford"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "LOCATED_IN",
+        "target": "location-rockfort-island"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "character-moira-burton",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-revelations-2"
+      },
+      {
+        "source": "character-steve-burnside",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-code-veronica"
+      }
+    ]
+  }
+}

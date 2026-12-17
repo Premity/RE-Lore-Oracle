@@ -1,0 +1,11 @@
+{
+ "id": "character-jill-valentine",
+ "title": "Jill Valentine",
+ "summary": "Jill Valentine is an American Special Operations Agent (SOA) of the Bioterrorism Security Assessment Alliance, of which she is a co-founder and an original member.",
+ "section": "Overview",
+ "url": "https://residentevil.fandom.com/wiki/Jill_Valentine",
+ "image": {
+  "path": "demo/images/jill-re3-1999.webp",
+  "caption": "Resident Evil 3: Nemesis (1999)"
+ }
+}

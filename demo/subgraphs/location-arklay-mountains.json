@@ -1,0 +1,1 @@
+{"nodes":[{"id":"location-arklay-mountains","labels":["Location"],"name":"Arklay Mountains","entity_type":"location"},{"id":"location-spencer-mansion","labels":["Location"],"name":"Spencer Mansion","entity_type":"location"}],"edges":[{"source":"location-spencer-mansion","type":"LOCATED_IN","target":"location-arklay-mountains"}]}

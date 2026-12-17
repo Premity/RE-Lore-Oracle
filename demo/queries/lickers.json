@@ -1,0 +1,274 @@
+{
+  "id": "lickers",
+  "query": "Show me what Lickers look like and explain what they are.",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 9,
+      "detail": "entities: Lickers"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 117,
+      "detail": "11 nodes · 12 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 79,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 153,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 129,
+      "detail": "3 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "3,334 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2195,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Lickers\"]",
+    "rerank": [
+      {
+        "title": "Licker",
+        "section": "Overview",
+        "score": 0.93,
+        "kept": true
+      },
+      {
+        "title": "Licker",
+        "section": "Biology",
+        "score": 0.88,
+        "kept": true
+      },
+      {
+        "title": "Licker",
+        "section": "Mass-Production",
+        "score": 0.72,
+        "kept": true
+      },
+      {
+        "title": "Zombie",
+        "section": "Biology",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Licker β",
+        "section": "Overview",
+        "score": 0.24,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Lickers** are one of the series' most iconic monsters. They first ambushed players in a hallway of the **Raccoon Police Station** in *Resident Evil 2* (1998).\n\n**What they are.** A Licker is a **zombie that has mutated a second time**. Zombies that consume large amounts of biomass can undergo an extreme cellular restructuring, triggered by the **t-Virus**. The result is a new, far deadlier predator.\n\n**What they look like:**\n- **No skin**, so the raw red muscle is fully exposed.\n- An **exposed, swollen brain** on top of the skull.\n- **No eyes**: Lickers are blind.\n- **Large talons** that let them crawl across walls and ceilings.\n- A long, **barbed tongue** that can pierce flesh or decapitate prey, which gives them their name.\n\n**How they hunt.** Being blind, they track prey by **sound**. Walking slowly past one is often the safest move, and it's a lesson every RE2 player learns the hard way.\n\n**As weapons.** Survivors' stories from Raccoon City made Lickers notorious on the black market, where they eventually outsold **Hunters**. By 2009, **TRICELL** was mass-producing a stable derivative species, the **Licker β**.",
+  "sources": [
+    {
+      "entity_id": "enemy-licker",
+      "title": "Licker",
+      "section": "Overview",
+      "snippet": "Lickers (リッカー, rikkā) are an irregular mutant resulting from a rare secondary metamorphosis of Zombies infected with an unnamed variant of the ε strain.",
+      "source_url": "https://residentevil.fandom.com/wiki/Licker",
+      "score": 0.93
+    },
+    {
+      "entity_id": "enemy-licker",
+      "title": "Licker",
+      "section": "Biology",
+      "snippet": "Lickers are noted for their exposed and expanded brains, lack of skin and eyes, extreme sensitivity to sound, substantive and newly reformed muscle structure and reformed bone structure, large…",
+      "source_url": "https://residentevil.fandom.com/wiki/Licker",
+      "score": 0.88
+    },
+    {
+      "entity_id": "enemy-licker",
+      "title": "Licker",
+      "section": "Mass-Production",
+      "snippet": "By 2009, TRICELL had been mass-producing and distributing a stable derivative species of Licker which researcher Miguel enhanced by further experimentation with the Progenitor Virus.",
+      "source_url": "https://residentevil.fandom.com/wiki/Licker",
+      "score": 0.72
+    }
+  ],
+  "images": [
+    {
+      "image_id": "licker-re2-concept",
+      "path": "demo/images/licker-re2-concept.webp",
+      "caption": "Concept art · Resident Evil 2 (1998)"
+    },
+    {
+      "image_id": "licker-re2-2019",
+      "path": "demo/images/licker-re2-2019.webp",
+      "caption": "Licker · Resident Evil 2 (2019)"
+    },
+    {
+      "image_id": "licker-beta",
+      "path": "demo/images/licker-beta.webp",
+      "caption": "Licker β"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "enemy-licker",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Licker",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-zombie",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Zombie",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-tricell",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TRICELL",
+        "entity_type": "organization"
+      },
+      {
+        "id": "location-raccoon-police-station",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon Police Station",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "enemy-licker",
+        "type": "MENTIONS",
+        "target": "enemy-zombie"
+      },
+      {
+        "source": "enemy-zombie",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "MENTIONS",
+        "target": "enemy-licker"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "CREATED_BY",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-police-station"
+      },
+      {
+        "source": "location-raccoon-police-station",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "ENCOUNTERS",
+        "target": "enemy-licker"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "ENCOUNTERS",
+        "target": "enemy-licker"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      }
+    ]
+  }
+}

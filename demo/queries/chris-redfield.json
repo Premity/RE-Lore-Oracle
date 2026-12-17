@@ -1,0 +1,364 @@
+{
+  "id": "chris-redfield",
+  "query": "Who is Chris Redfield and how has his appearance changed?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 8,
+      "detail": "entities: Chris Redfield"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 89,
+      "detail": "16 nodes · 18 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 62,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 134,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 131,
+      "detail": "7 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "3,414 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2572,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Chris Redfield\"]",
+    "rerank": [
+      {
+        "title": "Chris Redfield",
+        "section": "Early life",
+        "score": 0.9,
+        "kept": true
+      },
+      {
+        "title": "Chris Redfield",
+        "section": "Law enforcement career",
+        "score": 0.83,
+        "kept": true
+      },
+      {
+        "title": "Chris Redfield",
+        "section": "Overview",
+        "score": 0.66,
+        "kept": true
+      },
+      {
+        "title": "Bioterrorism Security Assessment Alliance",
+        "section": "Overview",
+        "score": 0.28,
+        "kept": false
+      },
+      {
+        "title": "Jill Valentine",
+        "section": "Mansion Incident (1998)",
+        "score": 0.21,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Chris Redfield** has fought bioterrorism for longer than anyone in the series. He went from S.T.A.R.S. marksman to co-founder of the BSAA.\n\n**Career.**\n- A former **US Air Force** pilot, he joined Raccoon City's **S.T.A.R.S.** Alpha Team in 1996 and survived the 1998 **Mansion Incident** with partner **Jill Valentine**.\n- He went to Europe to investigate Umbrella, then rescued his sister **Claire** from Umbrella's Antarctic base.\n- In 2004 he helped found the **BSAA**. In **2009** he ended **Albert Wesker** in a volcano in Africa, alongside **Sheva Alomar**.\n- In **2013** he led an Alpha team with **Piers Nivans** during the C-virus attacks.\n- He rescued **Ethan Winters** in 2017, and in 2021 led the Hound Wolf squad in **Village**. He went on to mentor Ethan's daughter **Rose**.\n\n**How his look evolved:**\n- **Resident Evil (1996)** and the **2002 remake**: the green S.T.A.R.S. vest and gloves of a young field officer.\n- **CODE: Veronica (2000)**: a leaner, tactical version of the same look.\n- **Resident Evil 5 (2009)**: dramatically bulked up, in BSAA field gear. This is the build behind the famous boulder punch.\n- **Resident Evil 6 (2012)**: heavier armour and stubble, reflecting a battle-worn captain.\n- **RE7: *Not a Hero* (2017)**: a redesigned, leaner face in new tactical gear.\n- **Village (2021)**: older and more guarded, in a long dark coat as a special forces commander.",
+  "sources": [
+    {
+      "entity_id": "character-chris-redfield",
+      "title": "Chris Redfield",
+      "section": "Early life",
+      "snippet": "As an adult, Redfield joined the United States Air Force, where he received flight training for both planes and helicopters.",
+      "source_url": "https://residentevil.fandom.com/wiki/Chris_Redfield",
+      "score": 0.9
+    },
+    {
+      "entity_id": "character-chris-redfield",
+      "title": "Chris Redfield",
+      "section": "Law enforcement career",
+      "snippet": "After leaving the Air Force, Redfield was scouted in 1996 by the Special Tactics and Rescue Service, a special law enforcement unit in Raccoon City.",
+      "source_url": "https://residentevil.fandom.com/wiki/Chris_Redfield",
+      "score": 0.83
+    },
+    {
+      "entity_id": "character-chris-redfield",
+      "title": "Chris Redfield",
+      "section": "Overview",
+      "snippet": "He is also the mentor of American superhuman Rosemary Winters.",
+      "source_url": "https://residentevil.fandom.com/wiki/Chris_Redfield",
+      "score": 0.66
+    }
+  ],
+  "images": [
+    {
+      "image_id": "chris-re1-concept",
+      "path": "demo/images/chris-re1-concept.webp",
+      "caption": "Concept art · Resident Evil (1996)"
+    },
+    {
+      "image_id": "chris-remake-2002",
+      "path": "demo/images/chris-remake-2002.webp",
+      "caption": "S.T.A.R.S. gear · Resident Evil (2002)"
+    },
+    {
+      "image_id": "chris-code-veronica",
+      "path": "demo/images/chris-code-veronica.webp",
+      "caption": "Resident Evil CODE: Veronica (2000)"
+    },
+    {
+      "image_id": "chris-re5",
+      "path": "demo/images/chris-re5.webp",
+      "caption": "BSAA · Resident Evil 5 (2009)"
+    },
+    {
+      "image_id": "chris-re6",
+      "path": "demo/images/chris-re6.webp",
+      "caption": "Resident Evil 6 (2012)"
+    },
+    {
+      "image_id": "chris-re7-not-a-hero",
+      "path": "demo/images/chris-re7-not-a-hero.webp",
+      "caption": "Resident Evil 7: Not a Hero (2017)"
+    },
+    {
+      "image_id": "chris-village",
+      "path": "demo/images/chris-village.webp",
+      "caption": "Resident Evil Village (2021)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sheva-alomar",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sheva Alomar",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-piers-nivans",
+        "labels": [
+          "Character"
+        ],
+        "name": "Piers Nivans",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ethan-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ethan Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-rosemary-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Rosemary Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-special-tactics-and-rescue-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Special Tactics and Rescue Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-1996-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (1996 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-code-veronica",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil CODE:Veronica",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-6",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 6",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-7-biohazard",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 7: Biohazard",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-village",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Village",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-7-biohazard"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-village"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MENTIONS",
+        "target": "character-claire-redfield"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-piers-nivans",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MENTIONS",
+        "target": "character-ethan-winters"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MENTIONS",
+        "target": "character-rosemary-winters"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "character-piers-nivans",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      }
+    ]
+  }
+}

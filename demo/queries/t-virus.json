@@ -1,0 +1,279 @@
+{
+  "id": "t-virus",
+  "query": "What is the t-Virus?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: t-Virus"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 130,
+      "detail": "13 nodes · 14 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 67,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 158,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "4,014 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2639,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"t-Virus\"]",
+    "rerank": [
+      {
+        "title": "Tyrant Virus",
+        "section": "Spencer Project",
+        "score": 0.91,
+        "kept": true
+      },
+      {
+        "title": "Tyrant Virus",
+        "section": "Spencer Project",
+        "score": 0.83,
+        "kept": true
+      },
+      {
+        "title": "Tyrant Virus",
+        "section": "Later research",
+        "score": 0.76,
+        "kept": true
+      },
+      {
+        "title": "Progenitor Virus",
+        "section": "Discovery",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Zombie",
+        "section": "Biology",
+        "score": 0.25,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **t-Virus** (Tyrant Virus) is Umbrella's most infamous creation. It is the virus behind the zombies, and behind the disasters at the Spencer Mansion and Raccoon City.\n\n**Origin.** It was engineered from the **Progenitor Virus**, which Umbrella's founders discovered in Africa in 1966. Research began in the late 1960s. By **1978** the goal had shifted from a simply lethal, contagious virus to one that would **mutate its hosts into stronger forms** and keep them alive despite organ failure and severe brain damage. **James Marcus** led much of the early work, and **William Birkin** carried it forward.\n\n**What it does to people.** Most infected humans become **zombies**: the virus destroys higher brain function and leaves an overwhelming hunger. Contagion spreads through bites, body fluids and contaminated water.\n\n**Immunity.** In 1981, Umbrella discovered that about **10% of any population** is naturally immune. Those people don't turn, but they can still carry and spread the virus. Umbrella spent years trying to close that gap.\n\n**Further mutations.** Later strains trigger a second wave of mutation in zombies, producing **Crimson Heads** and **Lickers**. The same virus powers Umbrella's bioweapons, from Hunters to the **Tyrant** line.\n\n**Outbreaks.** It escaped at the **Arklay Laboratory** in 1998, causing the Mansion Incident. Months later it reached Raccoon City's water supply, and the city was destroyed.",
+  "sources": [
+    {
+      "entity_id": "virus-tyrant-virus",
+      "title": "Tyrant Virus",
+      "section": "Spencer Project",
+      "snippet": "By 1978, the development focus shifted from creating a lethal, highly contagious virus to one that would mutate hosts to become physically stronger and remain alive despite organ failures and…",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant_Virus",
+      "score": 0.91
+    },
+    {
+      "entity_id": "virus-tyrant-virus",
+      "title": "Tyrant Virus",
+      "section": "Spencer Project",
+      "snippet": "However, Spencer was dissatisfied with the virus developed by the Arklay team, as approximately 10% of the population naturally possessed immunity to the virus, rendering them unable to turn into…",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant_Virus",
+      "score": 0.83
+    },
+    {
+      "entity_id": "virus-tyrant-virus",
+      "title": "Tyrant Virus",
+      "section": "Later research",
+      "snippet": "This new virus was discovered in 1998 to induce a second set of mutations in zombies, resulting in the creation of creatures such as Crimson Heads and Lickers.",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant_Virus",
+      "score": 0.76
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-progenitor-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Progenitor Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-james-marcus",
+        "labels": [
+          "Character"
+        ],
+        "name": "James Marcus",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-william-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "William Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "enemy-zombie",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Zombie",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-licker",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Licker",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-tyrant",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-crimson-head",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Crimson Head",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-queen-leech",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Queen Leech",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "location-arklay-laboratory",
+        "labels": [
+          "Location"
+        ],
+        "name": "Arklay Laboratory",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-mansion-incident",
+        "labels": [
+          "Location"
+        ],
+        "name": "Mansion Incident",
+        "entity_type": "location"
+      }
+    ],
+    "edges": [
+      {
+        "source": "virus-tyrant-virus",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "virus-tyrant-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-zombie",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-crimson-head",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-crimson-head",
+        "type": "MENTIONS",
+        "target": "enemy-zombie"
+      },
+      {
+        "source": "enemy-licker",
+        "type": "MENTIONS",
+        "target": "enemy-zombie"
+      },
+      {
+        "source": "enemy-queen-leech",
+        "type": "MENTIONS",
+        "target": "character-james-marcus"
+      },
+      {
+        "source": "location-mansion-incident",
+        "type": "LOCATED_IN",
+        "target": "location-arklay-laboratory"
+      },
+      {
+        "source": "location-mansion-incident",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "location-raccoon-city",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      }
+    ]
+  }
+}

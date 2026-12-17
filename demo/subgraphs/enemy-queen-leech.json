@@ -1,0 +1,1 @@
+{"nodes":[{"id":"enemy-queen-leech","labels":["Enemy"],"name":"Queen Leech","entity_type":"enemy"},{"id":"character-james-marcus","labels":["Character"],"name":"James Marcus","entity_type":"character"}],"edges":[{"source":"enemy-queen-leech","type":"MENTIONS","target":"character-james-marcus"}]}

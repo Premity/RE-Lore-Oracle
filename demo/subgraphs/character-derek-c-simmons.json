@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-derek-c-simmons","labels":["Character"],"name":"Derek C. Simmons","entity_type":"character"},{"id":"character-carla-radames","labels":["Character"],"name":"Carla Radames","entity_type":"character"}],"edges":[{"source":"character-derek-c-simmons","type":"MENTIONS","target":"character-carla-radames"}]}

@@ -1,0 +1,305 @@
+{
+  "id": "game-order",
+  "query": "What is the correct order of the Resident Evil games?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 12,
+      "detail": "entities: Resident Evil"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 68,
+      "detail": "15 nodes · 16 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 73,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 168,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "3,417 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2664,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Resident Evil\"]",
+    "rerank": [
+      {
+        "title": "Resident Evil franchise",
+        "section": "Premise",
+        "score": 0.88,
+        "kept": true
+      },
+      {
+        "title": "Resident Evil Requiem",
+        "section": "Overview",
+        "score": 0.79,
+        "kept": true
+      },
+      {
+        "title": "Resident Evil franchise",
+        "section": "History",
+        "score": 0.71,
+        "kept": true
+      },
+      {
+        "title": "Resident Evil 0",
+        "section": "Plot",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Resident Evil 3: Nemesis",
+        "section": "Plot",
+        "score": 0.24,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The series runs roughly in **real time**: each new mainline game usually takes place close to the year it was released. Here are the main games in **story order**:\n\n1. **Resident Evil 0** (July 1998): Rebecca Chambers and Billy Coen, the night before the mansion.\n2. **Resident Evil** (July 1998): the S.T.A.R.S. Alpha Team and the Spencer Mansion.\n3. **Resident Evil 3** (late September 1998): Jill's escape begins *before* RE2…\n4. **Resident Evil 2** (September 1998): …Leon and Claire's night at the RPD. Then RE3's finale ends with the city's destruction on 1 October.\n5. **CODE: Veronica** (December 1998): Claire and Chris against the Ashfords.\n6. **Resident Evil 4** (2004): Leon rescues Ashley in Spain.\n7. **Revelations** (2005): Jill and Chris aboard the *Queen Zenobia*.\n8. **Resident Evil 5** (2009): Chris and Sheva in Africa, and the end of Wesker.\n9. **Revelations 2** (2011): Claire and Moira on Sein Island.\n10. **Resident Evil 6** (2012–13): the C-virus outbreaks.\n11. **Resident Evil 7** (2017): Ethan at the Baker house.\n12. **Resident Evil Village** (2021): Ethan's final chapter.\n13. **Resident Evil Requiem** (2026): Leon and Grace Ashcroft return to Raccoon City.\n\n**Where to start?** Release order works well, since that's how the story was told. For a modern start, the **RE2 (2019)** and **RE4 (2023)** remakes are the usual entry points. The CG films (*Degeneration*, *Damnation*, *Vendetta*, *Death Island*) and *Infinite Darkness* fill in the gaps between games.",
+  "sources": [
+    {
+      "entity_id": "game-resident-evil-franchise",
+      "title": "Resident Evil franchise",
+      "section": "Premise",
+      "snippet": "Since its debut, most of the games and certain other media installments make up a main canon universe which tells an ongoing science-fiction story where advances in the timeline are typically…",
+      "source_url": "https://residentevil.fandom.com/wiki/Resident_Evil_franchise",
+      "score": 0.88
+    },
+    {
+      "entity_id": "game-resident-evil-requiem",
+      "title": "Resident Evil Requiem",
+      "section": "Overview",
+      "snippet": "It is the next mainline entry in the series following Resident Evil Village and was released on February 27, 2026.",
+      "source_url": "https://residentevil.fandom.com/wiki/Resident_Evil_Requiem",
+      "score": 0.79
+    },
+    {
+      "entity_id": "game-resident-evil-franchise",
+      "title": "Resident Evil franchise",
+      "section": "History",
+      "snippet": "Resident Evil was released in March 1996 to critical acclaim and became a PlayStation best seller which solidified it as one of Capcom's flagship IPs.",
+      "source_url": "https://residentevil.fandom.com/wiki/Resident_Evil_franchise",
+      "score": 0.71
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "game-resident-evil-0",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 0",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-1996-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (1996 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-nemesis",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3: Nemesis",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-code-veronica",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil CODE:Veronica",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-4-2005",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 4 (2005)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-revelations",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Revelations",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-revelations-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Revelations 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-6",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 6",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-7-biohazard",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 7: Biohazard",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-village",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Village",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-requiem",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Requiem",
+        "entity_type": "game"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      }
+    ],
+    "edges": [
+      {
+        "source": "game-resident-evil-0",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "game-resident-evil-1996-game",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "game-resident-evil-2-1998-game",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-3-nemesis"
+      },
+      {
+        "source": "game-resident-evil-3-nemesis",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-code-veronica"
+      },
+      {
+        "source": "game-resident-evil-code-veronica",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "game-resident-evil-4-2005",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-revelations"
+      },
+      {
+        "source": "game-resident-evil-revelations",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "game-resident-evil-5",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-revelations-2"
+      },
+      {
+        "source": "game-resident-evil-revelations-2",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-6"
+      },
+      {
+        "source": "game-resident-evil-6",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-7-biohazard"
+      },
+      {
+        "source": "game-resident-evil-7-biohazard",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-village"
+      },
+      {
+        "source": "game-resident-evil-village",
+        "type": "MENTIONS",
+        "target": "game-resident-evil-requiem"
+      },
+      {
+        "source": "game-resident-evil-2-1998-game",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "game-resident-evil-3-nemesis",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "game-resident-evil-0",
+        "type": "MENTIONS",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "game-resident-evil-requiem",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      }
+    ]
+  }
+}

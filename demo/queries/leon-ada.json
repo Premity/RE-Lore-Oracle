@@ -1,0 +1,374 @@
+{
+  "id": "leon-ada",
+  "query": "Which games connect Leon S. Kennedy and Ada Wong?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 10,
+      "detail": "entities: Leon, Kennedy, Ada Wong"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 136,
+      "detail": "18 nodes · 25 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 47,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 182,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "2,676 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2294,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Leon\", \"Kennedy\", \"Ada Wong\"]",
+    "rerank": [
+      {
+        "title": "Ada Wong",
+        "section": "Biography",
+        "score": 0.89,
+        "kept": true
+      },
+      {
+        "title": "Leon Scott Kennedy",
+        "section": "Raccoon City Destruction Incident (1998)",
+        "score": 0.83,
+        "kept": true
+      },
+      {
+        "title": "Carla Radames",
+        "section": "Overview",
+        "score": 0.64,
+        "kept": true
+      },
+      {
+        "title": "Resident Evil 4 (2005)",
+        "section": "Plot",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Ashley Graham",
+        "section": "Biography",
+        "score": 0.19,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Leon S. Kennedy** and **Ada Wong** cross paths in almost every major chapter of Leon's career. Their relationship is the series' longest-running thread of mixed loyalties.\n\n- **Resident Evil 2 (1998)** and its **2019 remake**: they meet during the Raccoon City outbreak. Ada says she is looking for her boyfriend, but she is really a corporate spy after Birkin's **G-virus**. She appears to die saving Leon.\n- **Resident Evil: The Darkside Chronicles (2009)**: retells the Raccoon City events from Leon's side.\n- **Resident Evil 4 (2005)** and its **2023 remake**: in Spain, Ada works for **Albert Wesker** to obtain a **Las Plagas** sample. She helps Leon rescue Ashley Graham while pursuing her own goal, and her side of the story is told in *Separate Ways*.\n- **Resident Evil: Damnation (2012)**: a CG film set in the Eastern Slav Republic, where both are drawn into the fight over the Plaga-controlled \"Lickers\".\n- **Resident Evil 6 (2012)**: in China, Leon is hunted alongside \"Ada\", who turns out to be **Carla Radames**, a researcher **Derek C. Simmons** had transformed into Ada's double. The real Ada hunts Carla down, and Leon chooses to let Ada go.\n\nAcross all of these, Ada never fully works with Leon or against him. She saves his life repeatedly while serving someone else's agenda.",
+  "sources": [
+    {
+      "entity_id": "character-ada-wong",
+      "title": "Ada Wong",
+      "section": "Biography",
+      "snippet": "Though she had no time to find another Golgotha sample, Wong successfully escaped with a tissue fragment shed from Birkin's remains.",
+      "source_url": "https://residentevil.fandom.com/wiki/Ada_Wong",
+      "score": 0.89
+    },
+    {
+      "entity_id": "character-leon-scott-kennedy",
+      "title": "Leon Scott Kennedy",
+      "section": "Raccoon City Destruction Incident (1998)",
+      "snippet": "In the police station’s basement, Kennedy met Ada Wong, a corporate spy from one of Umbrella’s rival companies sent to steal the G-Virus.",
+      "source_url": "https://residentevil.fandom.com/wiki/Leon_Scott_Kennedy",
+      "score": 0.83
+    },
+    {
+      "entity_id": "character-carla-radames",
+      "title": "Carla Radames",
+      "section": "Overview",
+      "snippet": "Radames was killed by Ada Wong in China while in final preparation for the deployment of HAOS, a doomsday weapon destroyed in a BSAA intervention.",
+      "source_url": "https://residentevil.fandom.com/wiki/Carla_Radames",
+      "score": 0.64
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ada-wong",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ada Wong",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-derek-c-simmons",
+        "labels": [
+          "Character"
+        ],
+        "name": "Derek C. Simmons",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-carla-radames",
+        "labels": [
+          "Character"
+        ],
+        "name": "Carla Radames",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-osmund-saddler",
+        "labels": [
+          "Character"
+        ],
+        "name": "Osmund Saddler",
+        "entity_type": "character"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-4-2005",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 4 (2005)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-4-2023-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 4 (2023 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-the-darkside-chronicles",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: The Darkside Chronicles",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-6",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 6",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-damnation",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Damnation",
+        "entity_type": "game"
+      },
+      {
+        "id": "virus-golgotha-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Golgotha Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-las-plagas",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Las Plagas",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-chrysalid-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Chrysalid Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-valdelobos",
+        "labels": [
+          "Location"
+        ],
+        "name": "Valdelobos",
+        "entity_type": "location"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2023-game"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2023-game"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-the-darkside-chronicles"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-the-darkside-chronicles"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-damnation"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-damnation"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-ada-wong"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "character-leon-scott-kennedy"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "virus-golgotha-virus"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "ENCOUNTERS",
+        "target": "character-osmund-saddler"
+      },
+      {
+        "source": "character-carla-radames",
+        "type": "MENTIONS",
+        "target": "character-ada-wong"
+      },
+      {
+        "source": "character-derek-c-simmons",
+        "type": "MENTIONS",
+        "target": "character-carla-radames"
+      },
+      {
+        "source": "character-carla-radames",
+        "type": "MENTIONS",
+        "target": "virus-chrysalid-virus"
+      },
+      {
+        "source": "game-resident-evil-2-1998-game",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "game-resident-evil-4-2005",
+        "type": "LOCATED_IN",
+        "target": "location-valdelobos"
+      }
+    ]
+  }
+}

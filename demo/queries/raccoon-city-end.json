@@ -1,0 +1,321 @@
+{
+  "id": "raccoon-city-end",
+  "query": "How did the Raccoon City incident end?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 8,
+      "detail": "entities: Raccoon City"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 127,
+      "detail": "17 nodes · 16 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 70,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 139,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 4,
+      "detail": "2,911 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2362,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Raccoon City\"]",
+    "rerank": [
+      {
+        "title": "Raccoon City Destruction Incident",
+        "section": "October 1st",
+        "score": 0.92,
+        "kept": true
+      },
+      {
+        "title": "Raccoon City Destruction Incident",
+        "section": "Aftermath",
+        "score": 0.85,
+        "kept": true
+      },
+      {
+        "title": "Raccoon City Destruction Incident",
+        "section": "October 1st",
+        "score": 0.74,
+        "kept": true
+      },
+      {
+        "title": "Raccoon City",
+        "section": "History",
+        "score": 0.28,
+        "kept": false
+      },
+      {
+        "title": "Umbrella Biohazard Countermeasure Service",
+        "section": "Raccoon City",
+        "score": 0.2,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **Raccoon City Destruction Incident** ended on **1 October 1998**, when a missile strike destroyed the city to contain the outbreak.\n\n**Collapse.** The outbreak spread through the city from late September. It began after the t-Virus reached the sewers following the attack on William Birkin's lab. The **Raccoon Police Department** was overwhelmed within days, and the army sealed the roads and highways out. Umbrella sent its **U.B.C.S.** mercenaries, officially to rescue civilians. They were also there as a cover and a field test, while Umbrella let loose bioweapons such as **Nemesis** and the **T-00 Tyrant** (\"Mr. X\") to silence witnesses.\n\n**The last survivors.** A handful escaped in the final hours:\n- **Jill Valentine** and **Carlos Oliveira**, picked up by **Barry Burton's** helicopter as the missile hit.\n- **Leon S. Kennedy**, **Claire Redfield** and **Sherry Birkin**, who fled on the underground train beneath the city.\n\n**Sterilisation and fallout.** The strike levelled the city centre. Later accounts reveal that **The Connections** lobbied for it to secure Umbrella's hidden **ARK** facility. Global outrage forced the sitting US President to resign, and investigations into the disaster eventually led to Umbrella's collapse in the early 2000s.",
+  "sources": [
+    {
+      "entity_id": "location-raccoon-city-destruction-incident",
+      "title": "Raccoon City Destruction Incident",
+      "section": "October 1st",
+      "snippet": "The three escaped just as the missile arrived and struck directly into the heart of the city, and the helicopter was hit by the shockwave though remained in the air.",
+      "source_url": "https://residentevil.fandom.com/wiki/Raccoon_City_Destruction_Incident",
+      "score": 0.92
+    },
+    {
+      "entity_id": "location-raccoon-city-destruction-incident",
+      "title": "Raccoon City Destruction Incident",
+      "section": "Aftermath",
+      "snippet": "Immediately after Raccoon City's sterilization, the then-sitting President of the United States resigned from office following a disastrous press conference amidst worldwide public and media outrage.",
+      "source_url": "https://residentevil.fandom.com/wiki/Raccoon_City_Destruction_Incident",
+      "score": 0.85
+    },
+    {
+      "entity_id": "location-raccoon-city-destruction-incident",
+      "title": "Raccoon City Destruction Incident",
+      "section": "October 1st",
+      "snippet": "Desiring Elpis, Spencer's supposed viral weapon contained within Umbrella's ARK in Raccoon City, the criminal organization with strong government ties called The Connections secured ARK and…",
+      "source_url": "https://residentevil.fandom.com/wiki/Raccoon_City_Destruction_Incident",
+      "score": 0.74
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "location-raccoon-city-destruction-incident",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City Destruction Incident",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-umbrella-biohazard-countermeasure-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Biohazard Countermeasure Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "enemy-nemesis-t-type",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Nemesis-T Type",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-t-00",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "T-00",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "location-raccoon-police-department",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon Police Department",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-the-connections",
+        "labels": [
+          "Organization"
+        ],
+        "name": "The Connections",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-carlos-oliveira",
+        "labels": [
+          "Character"
+        ],
+        "name": "Carlos Oliveira",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-barry-burton",
+        "labels": [
+          "Character"
+        ],
+        "name": "Barry Burton",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sherry-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sherry Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-nemesis",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3: Nemesis",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "location-raccoon-city-destruction-incident",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "location-raccoon-city-destruction-incident",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "location-raccoon-city-destruction-incident",
+        "type": "MENTIONS",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "organization-umbrella-biohazard-countermeasure-service",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-carlos-oliveira",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-biohazard-countermeasure-service"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "enemy-t-00",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-police-department"
+      },
+      {
+        "source": "location-raccoon-police-department",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "ENCOUNTERS",
+        "target": "enemy-nemesis-t-type"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "ENCOUNTERS",
+        "target": "enemy-t-00"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "ENCOUNTERS",
+        "target": "enemy-t-00"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "MENTIONS",
+        "target": "character-sherry-birkin"
+      },
+      {
+        "source": "character-barry-burton",
+        "type": "MENTIONS",
+        "target": "character-jill-valentine"
+      },
+      {
+        "source": "location-raccoon-city-destruction-incident",
+        "type": "MENTIONS",
+        "target": "organization-the-connections"
+      },
+      {
+        "source": "location-raccoon-city",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "location-raccoon-city",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-3-nemesis"
+      }
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "umbrella-founders",
+  "query": "Who founded Umbrella Corporation?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: Umbrella Corporation"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 70,
+      "detail": "10 nodes · 15 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 59,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 129,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "2,721 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2090,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Umbrella Corporation\"]",
+    "rerank": [
+      {
+        "title": "Oswell E. Spencer",
+        "section": "Progenitor Virus and Umbrella's founding",
+        "score": 0.93,
+        "kept": true
+      },
+      {
+        "title": "Umbrella Corporation",
+        "section": "Establishment and expansion (1968–1990s)",
+        "score": 0.86,
+        "kept": true
+      },
+      {
+        "title": "Stairway to the Sun",
+        "section": "Overview",
+        "score": 0.72,
+        "kept": true
+      },
+      {
+        "title": "James Marcus",
+        "section": "Early life",
+        "score": 0.28,
+        "kept": false
+      },
+      {
+        "title": "Umbrella Corporation",
+        "section": "Products",
+        "score": 0.12,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Umbrella Corporation** was founded in **March 1968** by three scientists: **Oswell E. Spencer**, **James Marcus** and **Edward Ashford**.\n\n**The discovery.** On **4 December 1966**, Spencer and his colleagues found the **Progenitor Virus** in West Africa, in a flower that grew in the ruins of an ancient underground garden. The virus could rewrite DNA and force evolution, and the founders built Umbrella as a pharmaceutical company to hide research into it.\n\n**The founders' roles.**\n- **Spencer** became President and CEO and ran the company until its end. He believed humanity's evolution should be guided by a \"worthy elite\".\n- **Marcus** led the science. With Spencer and Ashford he launched the **t-Virus Project**, which aimed to make the Progenitor stable enough to use.\n- **Ashford** died in 1968, shortly after the company was founded, killed by his own prototype t-Virus. The accident is widely believed to have been arranged by Spencer.\n\nThe founding circle soon turned on itself. Marcus was later assassinated on Spencer's orders by his own students, **Albert Wesker** and **William Birkin**.",
+  "sources": [
+    {
+      "entity_id": "character-oswell-e-spencer",
+      "title": "Oswell E. Spencer",
+      "section": "Progenitor Virus and Umbrella's founding",
+      "snippet": "A firm believer in the superiority of the worthy elite, he and other like-minded scientists established the Umbrella Corporation in March 1968, which was to serve as a facade for their experiments…",
+      "source_url": "https://residentevil.fandom.com/wiki/Oswell_E._Spencer",
+      "score": 0.93
+    },
+    {
+      "entity_id": "organization-umbrella-corporation",
+      "title": "Umbrella Corporation",
+      "section": "Establishment and expansion (1968–1990s)",
+      "snippet": "Dr. Ashford was the first victim, killed in 1968 by his own prototype t-Virus in an accident believed to be masterminded by Spencer.",
+      "source_url": "https://residentevil.fandom.com/wiki/Umbrella_Corporation",
+      "score": 0.86
+    },
+    {
+      "entity_id": "location-stairway-to-the-sun",
+      "title": "Stairway to the Sun",
+      "section": "Overview",
+      "snippet": "The discovery of the plant and its properties in December 1966 eventually led to the development of the Progenitor-based research program later known as the \"Tyrant Project\" that formed the…",
+      "source_url": "https://residentevil.fandom.com/wiki/Stairway_to_the_Sun",
+      "score": 0.72
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-oswell-e-spencer",
+        "labels": [
+          "Character"
+        ],
+        "name": "Oswell E. Spencer",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-james-marcus",
+        "labels": [
+          "Character"
+        ],
+        "name": "James Marcus",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-edward-ashford-5th-earl-ashford",
+        "labels": [
+          "Character"
+        ],
+        "name": "Edward Ashford, 5th Earl Ashford",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "virus-progenitor-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Progenitor Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-william-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "William Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-arklay-laboratory",
+        "labels": [
+          "Location"
+        ],
+        "name": "Arklay Laboratory",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-stairway-to-the-sun",
+        "labels": [
+          "Location"
+        ],
+        "name": "Stairway to the Sun",
+        "entity_type": "location"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-edward-ashford-5th-earl-ashford",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "character-edward-ashford-5th-earl-ashford",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "virus-tyrant-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "virus-progenitor-virus",
+        "type": "MENTIONS",
+        "target": "location-stairway-to-the-sun"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MENTIONS",
+        "target": "character-james-marcus"
+      },
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MENTIONS",
+        "target": "character-edward-ashford-5th-earl-ashford"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MENTIONS",
+        "target": "location-arklay-laboratory"
+      }
+    ]
+  }
+}

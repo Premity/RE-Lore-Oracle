@@ -1,0 +1,318 @@
+{
+  "id": "ethan-mold",
+  "query": "Who is Ethan Winters and what is the Mold?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: Ethan Winters, Mold"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 67,
+      "detail": "14 nodes · 19 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 86,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 127,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 4,
+      "detail": "3,296 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2271,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Ethan Winters\", \"Mold\"]",
+    "rerank": [
+      {
+        "title": "Ethan Winters",
+        "section": "Overview",
+        "score": 0.91,
+        "kept": true
+      },
+      {
+        "title": "Mold",
+        "section": "Weaponized species",
+        "score": 0.84,
+        "kept": true
+      },
+      {
+        "title": "Mold",
+        "section": "Natural species",
+        "score": 0.73,
+        "kept": true
+      },
+      {
+        "title": "Eveline",
+        "section": "Early life (2000-2014)",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Miranda",
+        "section": "Biography",
+        "score": 0.26,
+        "kept": false
+      },
+      {
+        "title": "Ethan Winters",
+        "section": "Gallery",
+        "score": 0.07,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Ethan Winters** is an ordinary systems engineer drawn into two of the series' strangest outbreaks, both caused by the **Mold**.\n\n**The Mold** is a fungus native to an Eastern European mountain range. It forms a single collective intelligence, the **Megamycete**. The biologist **Miranda** began studying it in **1919**, after it mutated her, and spent the next century experimenting on her village. In the 1990s **The Connections** obtained samples and engineered human B.O.W.s capable of mind control. Their most powerful creation was **Eveline (E-001)**.\n\n**Resident Evil 7 (2017).** Ethan searches for his missing wife **Mia** in Dulvey, Louisiana. Eveline has infected the **Baker family** there and turned them into her obedient \"family\". Ethan is infected too, fights through the Bakers, and destroys Eveline. **Chris Redfield** of the BSAA then rescues him and Mia.\n\n**Resident Evil Village (2021).** Miranda kidnaps their daughter **Rosemary**, intending to use her to bring back her own dead child, Eva. Ethan learns that he actually died during the Baker incident. The Mold had been keeping him alive and regenerating his body ever since. He defeats Miranda and gives his life destroying the Megamycete so that **Rose** can escape.",
+  "sources": [
+    {
+      "entity_id": "character-ethan-winters",
+      "title": "Ethan Winters",
+      "section": "Overview",
+      "snippet": "One of many mutant victims of biological weaponry, Winters was infected with a weaponized species of \"Mold\" during the 2017 Dulvey incident, caused by Eveline, an E-001 bioweapon created by The…",
+      "source_url": "https://residentevil.fandom.com/wiki/Ethan_Winters",
+      "score": 0.91
+    },
+    {
+      "entity_id": "virus-mold",
+      "title": "Mold",
+      "section": "Weaponized species",
+      "snippet": "Samples of Mold were obtained by The Connections in the 1990s as a potential source of bioweapons research, the result of which were human B.O.W.s capable of mind control.",
+      "source_url": "https://residentevil.fandom.com/wiki/Mold",
+      "score": 0.84
+    },
+    {
+      "entity_id": "virus-mold",
+      "title": "Mold",
+      "section": "Natural species",
+      "snippet": "The Mold first became the focus of scientific research in 1919, led by Miranda, a biologist of the region who herself mutated after being exposed to the fungus.",
+      "source_url": "https://residentevil.fandom.com/wiki/Mold",
+      "score": 0.73
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-ethan-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ethan Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-mia-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Mia Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-rosemary-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Rosemary Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "virus-mold",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Mold",
+        "entity_type": "virus"
+      },
+      {
+        "id": "character-eveline",
+        "labels": [
+          "Character"
+        ],
+        "name": "Eveline",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-miranda",
+        "labels": [
+          "Character"
+        ],
+        "name": "Miranda",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-the-connections",
+        "labels": [
+          "Organization"
+        ],
+        "name": "The Connections",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-jack-baker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jack Baker",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-baker-family",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Baker Family",
+        "entity_type": "organization"
+      },
+      {
+        "id": "location-fungal-root",
+        "labels": [
+          "Location"
+        ],
+        "name": "Fungal Root",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-7-biohazard",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 7: Biohazard",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-village",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Village",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-ethan-winters",
+        "type": "INFECTED_WITH",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-mia-winters",
+        "type": "INFECTED_WITH",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-eveline",
+        "type": "INFECTED_WITH",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-miranda",
+        "type": "INFECTED_WITH",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-eveline",
+        "type": "CREATED_BY",
+        "target": "organization-the-connections"
+      },
+      {
+        "source": "character-miranda",
+        "type": "MENTIONS",
+        "target": "organization-the-connections"
+      },
+      {
+        "source": "character-mia-winters",
+        "type": "MEMBER_OF",
+        "target": "organization-the-connections"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "MENTIONS",
+        "target": "character-mia-winters"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "MENTIONS",
+        "target": "character-rosemary-winters"
+      },
+      {
+        "source": "character-jack-baker",
+        "type": "MEMBER_OF",
+        "target": "organization-baker-family"
+      },
+      {
+        "source": "character-jack-baker",
+        "type": "INFECTED_WITH",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "ENCOUNTERS",
+        "target": "character-eveline"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "ENCOUNTERS",
+        "target": "character-miranda"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "ENCOUNTERS",
+        "target": "character-jack-baker"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MENTIONS",
+        "target": "character-ethan-winters"
+      },
+      {
+        "source": "virus-mold",
+        "type": "MENTIONS",
+        "target": "location-fungal-root"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-7-biohazard"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-village"
+      }
+    ]
+  }
+}

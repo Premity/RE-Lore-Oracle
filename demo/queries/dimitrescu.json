@@ -1,0 +1,307 @@
+{
+  "id": "dimitrescu",
+  "query": "What does Lady Dimitrescu look like and who is she?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: Lady Dimitrescu"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 91,
+      "detail": "12 nodes · 16 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 53,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 128,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 95,
+      "detail": "4 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "3,075 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2316,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Lady Dimitrescu\"]",
+    "rerank": [
+      {
+        "title": "Alcina Dimitrescu",
+        "section": "Overview",
+        "score": 0.9,
+        "kept": true
+      },
+      {
+        "title": "Alcina Dimitrescu",
+        "section": "Early life",
+        "score": 0.86,
+        "kept": true
+      },
+      {
+        "title": "Alcina Dimitrescu",
+        "section": "Early life",
+        "score": 0.74,
+        "kept": true
+      },
+      {
+        "title": "Castle Dimitrescu",
+        "section": "Layout",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Miranda",
+        "section": "Biography",
+        "score": 0.19,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Lady Alcina Dimitrescu** is the towering aristocrat of **Resident Evil Village** (2021), and one of the **Four Lords** who serve Mother Miranda.\n\n**Her look.** She is unmistakable: an immensely tall noblewoman in a flowing white gown, a wide-brimmed black hat, pearls and long gloves. In battle, razor-sharp claws extend from her fingertips. When pushed to her limit she transforms into a huge, pale, **dragon-like** creature.\n\n**Who she is.** Born into the noble Dimitrescu family before the Great War, Alcina inherited a **hereditary blood disease**. Before 1958, **Mother Miranda** lured her into a crypt beneath the village and implanted her with a **Cadou** parasite, a Mold-based organism. The Cadou gave her powerful regeneration and her monstrous form. It also made her grow to inhuman size, but it never cured her illness, so she must drink fresh human blood to survive.\n\n**The Lady of the castle.** From **Castle Dimitrescu** she ruled the local peasantry as a feudal Lord. She lived with her three \"daughters\", **Bela, Cassandra and Daniela**, and for some seventy years they preyed on villagers and servants.\n\n**Her end.** She plotted with Miranda to abduct **Rose Winters**, and was killed by **Ethan Winters** in February 2021.",
+  "sources": [
+    {
+      "entity_id": "character-alcina-dimitrescu",
+      "title": "Alcina Dimitrescu",
+      "section": "Overview",
+      "snippet": "From the 1950s until her death in 2021, Dimitrescu maintained a pseudo-feudal rule over the peasantry near Castle Dimitrescu as one of the Four Lords of the region.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alcina_Dimitrescu",
+      "score": 0.9
+    },
+    {
+      "entity_id": "character-alcina-dimitrescu",
+      "title": "Alcina Dimitrescu",
+      "section": "Early life",
+      "snippet": "Prior to 1958, at the age of 44, Dimitrescu was lured by the cult leader, Mother Miranda, to a crypt beneath the village cemetery, where she was surgically implanted with a Cadou parasite.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alcina_Dimitrescu",
+      "score": 0.86
+    },
+    {
+      "entity_id": "character-alcina-dimitrescu",
+      "title": "Alcina Dimitrescu",
+      "section": "Early life",
+      "snippet": "Her newfound ability to regenerate also resulted in her growing to inhuman proportions, which could result in her growing uncontrollably if left unsupervised.",
+      "source_url": "https://residentevil.fandom.com/wiki/Alcina_Dimitrescu",
+      "score": 0.74
+    }
+  ],
+  "images": [
+    {
+      "image_id": "dimitrescu-render",
+      "path": "demo/images/dimitrescu-render.webp",
+      "caption": "Lady Dimitrescu · Resident Evil Village"
+    },
+    {
+      "image_id": "dimitrescu-concept",
+      "path": "demo/images/dimitrescu-concept.webp",
+      "caption": "Concept art · Resident Evil Village"
+    },
+    {
+      "image_id": "dimitrescu-mutated-concept",
+      "path": "demo/images/dimitrescu-mutated-concept.webp",
+      "caption": "Mutated form · concept art"
+    },
+    {
+      "image_id": "dimitrescu-mutated",
+      "path": "demo/images/dimitrescu-mutated.webp",
+      "caption": "Mutated form · Resident Evil Village"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-alcina-dimitrescu",
+        "labels": [
+          "Character"
+        ],
+        "name": "Alcina Dimitrescu",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-miranda",
+        "labels": [
+          "Character"
+        ],
+        "name": "Miranda",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ethan-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ethan Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-rosemary-winters",
+        "labels": [
+          "Character"
+        ],
+        "name": "Rosemary Winters",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-bela-dimitrescu",
+        "labels": [
+          "Character"
+        ],
+        "name": "Bela Dimitrescu",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-cassandra-dimitrescu",
+        "labels": [
+          "Character"
+        ],
+        "name": "Cassandra Dimitrescu",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-daniela-dimitrescu",
+        "labels": [
+          "Character"
+        ],
+        "name": "Daniela Dimitrescu",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-karl-heisenberg",
+        "labels": [
+          "Character"
+        ],
+        "name": "Karl Heisenberg",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-castle-dimitrescu",
+        "labels": [
+          "Location"
+        ],
+        "name": "Castle Dimitrescu",
+        "entity_type": "location"
+      },
+      {
+        "id": "enemy-cadou",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Cadou",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "virus-mold",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Mold",
+        "entity_type": "virus"
+      },
+      {
+        "id": "game-resident-evil-village",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Village",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "MENTIONS",
+        "target": "character-bela-dimitrescu"
+      },
+      {
+        "source": "character-bela-dimitrescu",
+        "type": "LOCATED_IN",
+        "target": "location-castle-dimitrescu"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "MENTIONS",
+        "target": "character-cassandra-dimitrescu"
+      },
+      {
+        "source": "character-cassandra-dimitrescu",
+        "type": "LOCATED_IN",
+        "target": "location-castle-dimitrescu"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "MENTIONS",
+        "target": "character-daniela-dimitrescu"
+      },
+      {
+        "source": "character-daniela-dimitrescu",
+        "type": "LOCATED_IN",
+        "target": "location-castle-dimitrescu"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "LOCATED_IN",
+        "target": "location-castle-dimitrescu"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "INFECTED_WITH",
+        "target": "enemy-cadou"
+      },
+      {
+        "source": "enemy-cadou",
+        "type": "MENTIONS",
+        "target": "virus-mold"
+      },
+      {
+        "source": "character-miranda",
+        "type": "MENTIONS",
+        "target": "character-alcina-dimitrescu"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "MENTIONS",
+        "target": "character-karl-heisenberg"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "ENCOUNTERS",
+        "target": "character-alcina-dimitrescu"
+      },
+      {
+        "source": "character-miranda",
+        "type": "MENTIONS",
+        "target": "character-rosemary-winters"
+      },
+      {
+        "source": "character-alcina-dimitrescu",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-village"
+      },
+      {
+        "source": "location-castle-dimitrescu",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-village"
+      },
+      {
+        "source": "character-ethan-winters",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-village"
+      }
+    ]
+  }
+}

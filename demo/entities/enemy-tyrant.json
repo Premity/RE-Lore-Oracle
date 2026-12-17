@@ -1,0 +1,11 @@
+{
+ "id": "enemy-tyrant",
+ "title": "Tyrant",
+ "summary": "Tyrant is a human bio-weapon created through either a primary t-Virus infection to create a weapon, or the cloning of such specimens, with the intent to be used as super soldiers on the battlefield. Umbrella USA pioneered research on human mutants from 1988 to 1998 in their Tyrant Project, named after the virus itself. Tyrants are distinguished from the typical human mutant, Zombies, by possessing certain genes relating to intelligence. Tyrants were intended to be the ultimate bio-weapon for military use due to this intelligence.",
+ "section": "Overview",
+ "url": "https://residentevil.fandom.com/wiki/Tyrant",
+ "image": {
+  "path": "demo/images/tyrant-concept-okamoto.webp",
+  "caption": "Tyrant artwork"
+ }
+}

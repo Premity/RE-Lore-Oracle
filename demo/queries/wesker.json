@@ -1,0 +1,323 @@
+{
+  "id": "wesker",
+  "query": "Who is Albert Wesker and how did his allegiances change?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 9,
+      "detail": "entities: Albert Wesker"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 109,
+      "detail": "16 nodes · 18 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 50,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 126,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 2,
+      "detail": "3,867 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2084,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Albert Wesker\"]",
+    "rerank": [
+      {
+        "title": "Albert Wesker",
+        "section": "Overview",
+        "score": 0.94,
+        "kept": true
+      },
+      {
+        "title": "Albert Wesker",
+        "section": "Umbrella Career (1977-1998)",
+        "score": 0.82,
+        "kept": true
+      },
+      {
+        "title": "Albert Wesker",
+        "section": "Uroboros Completion and Death (2009)",
+        "score": 0.79,
+        "kept": true
+      },
+      {
+        "title": "Project W",
+        "section": "Overview",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Excella Gionne",
+        "section": "Biography",
+        "score": 0.16,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Albert Wesker** spent his life betraying whoever he worked for. The one constant was his belief that he was meant to rule what came after humanity.\n\n1. **Project W.** He was one of the children raised under **Oswell E. Spencer's** secret eugenics programme. They were all given the name \"Wesker\" and were brought up to share Spencer's view that humanity needed a new order.\n2. **Umbrella (1977–1998).** He was recruited in 1977 and worked alongside **William Birkin** under James Marcus, then on the Tyrant Project.\n3. **S.T.A.R.S. (1996–1998).** As Alpha Team captain in Raccoon City he was really an Umbrella plant. During the 1998 **Mansion Incident** he betrayed his team so Umbrella could test its B.O.W.s on them. He then used Birkin's prototype virus to survive his own apparent death.\n4. **H.C.F. and rival companies (1998–2004).** He turned on Umbrella, sold its secrets and helped bring the company down.\n5. **TRICELL (2003–2009).** He partnered with **Excella Gionne**, confronted Spencer in 2006, and developed the **Uroboros** virus to cull humanity.\n\nHe was killed in **March 2009** in a volcano near **Kijuju**, during the BSAA operation led by **Chris Redfield** and **Sheva Alomar**.",
+  "sources": [
+    {
+      "entity_id": "character-albert-wesker",
+      "title": "Albert Wesker",
+      "section": "Overview",
+      "snippet": "Originally one of the test subjects in Project W who specialized in biotechnology and bioengineering, Wesker was an elite perfectionist individual of absolute coldness, always wearing deep-black…",
+      "source_url": "https://residentevil.fandom.com/wiki/Albert_Wesker",
+      "score": 0.94
+    },
+    {
+      "entity_id": "character-albert-wesker",
+      "title": "Albert Wesker",
+      "section": "Umbrella Career (1977-1998)",
+      "snippet": "Having been head-hunted by the Spencer Foundation for his promising grades, Wesker was hired by Umbrella Pharmaceuticals in 1977.",
+      "source_url": "https://residentevil.fandom.com/wiki/Albert_Wesker",
+      "score": 0.82
+    },
+    {
+      "entity_id": "character-albert-wesker",
+      "title": "Albert Wesker",
+      "section": "Uroboros Completion and Death (2009)",
+      "snippet": "He was killed in March 2009 during a BSAA operation which uncovered his role in a doomsday project dubbed Uroboros.",
+      "source_url": "https://residentevil.fandom.com/wiki/Albert_Wesker",
+      "score": 0.79
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-oswell-e-spencer",
+        "labels": [
+          "Character"
+        ],
+        "name": "Oswell E. Spencer",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-william-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "William Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-james-marcus",
+        "labels": [
+          "Character"
+        ],
+        "name": "James Marcus",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-special-tactics-and-rescue-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Special Tactics and Rescue Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-hive-capture-force",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Hive Capture Force",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-tricell",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TRICELL",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sheva-alomar",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sheva Alomar",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-excella-gionne",
+        "labels": [
+          "Character"
+        ],
+        "name": "Excella Gionne",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-project-w",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Project W",
+        "entity_type": "organization"
+      },
+      {
+        "id": "virus-uroboros-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Uroboros Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "location-kijuju",
+        "labels": [
+          "Location"
+        ],
+        "name": "Kijuju",
+        "entity_type": "location"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-project-w"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-hive-capture-force"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MENTIONS",
+        "target": "organization-project-w"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "character-oswell-e-spencer"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-excella-gionne",
+        "type": "MEMBER_OF",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "virus-uroboros-virus"
+      },
+      {
+        "source": "virus-uroboros-virus",
+        "type": "CREATED_BY",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "LOCATED_IN",
+        "target": "location-kijuju"
+      }
+    ]
+  }
+}
