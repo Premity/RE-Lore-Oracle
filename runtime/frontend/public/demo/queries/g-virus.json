@@ -10,7 +10,7 @@
     {
       "name": "graph_retrieval",
       "ms": 125,
-      "detail": "16 nodes · 18 edges"
+      "detail": "16 nodes · 20 edges"
     },
     {
       "name": "vector_retrieval",
@@ -317,6 +317,16 @@
         "source": "character-william-birkin",
         "type": "APPEARS_IN",
         "target": "game-resident-evil-2"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "virus-golgotha-virus",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
       }
     ]
   }
