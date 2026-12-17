@@ -36,7 +36,7 @@ export default function BootLog({ stages }: { stages: StageEvent[] }) {
             <span className={done ? '' : 'text-term-amber'}>
               {done ? s.detail || 'done' : 'running'}
             </span>
-            {done && s.ms != null && <span className="ml-auto pl-2 tabular-nums text-term-line">{s.ms}ms</span>}
+            {done && s.ms != null && <span className="ml-auto pl-2 tabular-nums text-term-muted">{s.ms}ms</span>}
           </li>
         )
       })}

@@ -64,7 +64,7 @@ export default function TerminalInput({ onSubmit, disabled }: Props) {
         autoComplete="off"
         spellCheck={false}
         placeholder={disabled ? 'processing…' : 'type a query, ↑ for history'}
-        className="flex-1 min-w-0 bg-transparent border-0 text-sm text-term-bright placeholder:text-term-dim/70 caret-term-green focus:outline-none min-h-[44px]"
+        className="flex-1 min-w-0 bg-transparent border-0 text-sm text-term-bright placeholder:text-term-muted caret-term-green focus:outline-none min-h-[44px]"
       />
       <button
         type="submit"

@@ -22,7 +22,7 @@ export default function SourceList({ sources }: { sources: Source[] }) {
             </a>
             {s.section && <span> §{s.section.toLowerCase()}</span>}
             {s.score != null && <span className="tabular-nums"> ({s.score.toFixed(2)})</span>}
-            {i < sources.length - 1 && <span className="text-term-line"> ·</span>}
+            {i < sources.length - 1 && <span className="text-term-muted" aria-hidden="true"> ·</span>}
           </span>
         ))}
         <button
@@ -45,7 +45,7 @@ export default function SourceList({ sources }: { sources: Source[] }) {
                 {s.score != null && <span className="text-term-amber tabular-nums">score {s.score.toFixed(2)}</span>}
               </div>
               {s.snippet && <p className="mt-1 text-term-dim leading-relaxed">“{s.snippet}”</p>}
-              <p className="mt-1 text-term-line truncate">{s.entity_id}</p>
+              <p className="mt-1 text-term-muted truncate">{s.entity_id}</p>
             </li>
           ))}
         </ul>

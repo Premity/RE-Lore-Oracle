@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import { useQueryList } from '../../hooks/useQueryList'
 import TerminalHeader from './TerminalHeader'
@@ -6,7 +6,8 @@ import QueryIndex from './QueryIndex'
 import BootScreen from './BootScreen'
 import TerminalMessage, { UserLine } from './TerminalMessage'
 import TerminalInput from './TerminalInput'
-import RelationMap from './RelationMap'
+// Cytoscape is the bulk of the bundle: load it only when the map panel renders.
+const RelationMap = lazy(() => import('./RelationMap'))
 
 type Tab = 'log' | 'index' | 'map'
 
@@ -18,6 +19,7 @@ export default function TerminalShell({ sendQuery }: { sendQuery: (q: string) =>
   const [tab, setTab] = useState<Tab>('log')
   const bottomRef = useRef<HTMLDivElement>(null)
   const lastUserQuery = [...messages].reverse().find((m) => m.role === 'user')?.content
+  const lastAnswer = [...messages].reverse().find((m) => m.role === 'assistant')
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -39,6 +41,10 @@ export default function TerminalShell({ sendQuery }: { sendQuery: (q: string) =>
   return (
     <div className="term-root h-full flex flex-col gap-3 p-3 sm:p-4">
       <TerminalHeader />
+      {/* One concise announcement per query instead of a live region over streamed tokens. */}
+      <p role="status" className="sr-only">
+        {isStreaming ? 'Searching the archive…' : lastAnswer ? 'Answer ready.' : ''}
+      </p>
 
       <div role="tablist" aria-label="Panels" className="flex lg:hidden border border-term-line text-xs">
         {tabs.map((t) => (
@@ -60,7 +66,7 @@ export default function TerminalShell({ sendQuery }: { sendQuery: (q: string) =>
         </aside>
 
         <main className={`${show('log')} ${panel} flex-col flex-1 min-w-0 px-4 sm:px-5`}>
-          <div className="flex-1 overflow-y-auto pr-1 space-y-5 pb-2" aria-live="polite">
+          <div className="flex-1 overflow-y-auto pr-1 space-y-5 pb-2">
             {messages.length === 0 ? (
               <BootScreen queries={queries} onSelect={ask} disabled={isStreaming} />
             ) : (
@@ -78,7 +84,9 @@ export default function TerminalShell({ sendQuery }: { sendQuery: (q: string) =>
         </main>
 
         <aside className={`${show('map')} ${panel} flex-col w-full lg:w-80 xl:w-[26rem] shrink-0`}>
-          <RelationMap onAsk={ask} disabled={isStreaming} />
+          <Suspense fallback={<p className="text-xs text-term-muted">&gt; loading relation map…</p>}>
+            <RelationMap onAsk={ask} disabled={isStreaming} />
+          </Suspense>
         </aside>
       </div>
     </div>

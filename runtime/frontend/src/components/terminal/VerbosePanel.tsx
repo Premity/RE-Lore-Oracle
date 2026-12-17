@@ -47,9 +47,9 @@ export default function VerbosePanel({ stages, trace }: { stages: StageEvent[]; 
             </thead>
             <tbody>
               {trace.rerank.map((r, i) => (
-                <tr key={i} className={r.kept ? 'text-term-green' : 'text-term-line'}>
+                <tr key={i} className={r.kept ? 'text-term-green' : 'text-term-muted'}>
                   <td className="pr-3">{r.score.toFixed(2)}</td>
-                  <td className="pr-3">{r.title} <span className="opacity-70">§{r.section}</span></td>
+                  <td className="pr-3">{r.title} §{r.section}</td>
                   <td className="text-right">{r.kept ? '✓' : '✗'}</td>
                 </tr>
               ))}

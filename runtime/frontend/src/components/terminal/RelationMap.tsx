@@ -197,6 +197,8 @@ export default function RelationMap({ onAsk, disabled }: Props) {
       // A layout computed while the panel was hidden (mobile tabs) has no
       // real dimensions: redo it the first time the panel becomes visible.
       if (pendingLayout.current && cy.width() > 0 && cy.height() > 0) runLayout(cy, false)
+      // Panel shrank/grew (details panel, window resize): keep the whole graph in view.
+      else if (cy.nodes().length > 0 && cy.width() > 0) cy.fit(undefined, 20)
     })
     ro.observe(containerRef.current)
     return () => {
@@ -287,7 +289,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
       <div className="relative flex-1 min-h-[240px] border border-term-line">
         <div ref={containerRef} className="absolute inset-0" role="img" aria-label="Knowledge graph of entities related to the answer" />
         {!activeGraph && (
-          <p className="absolute inset-0 grid place-items-center text-term-line px-4 text-center">
+          <p className="absolute inset-0 grid place-items-center text-term-muted px-4 text-center">
             NO SUBGRAPH LOADED
             <br />
             run a query to map relations
@@ -306,13 +308,34 @@ export default function RelationMap({ onAsk, disabled }: Props) {
         </ul>
       )}
 
+      {activeGraph && activeGraph.nodes.length > 0 && (
+        <div className="mt-2 flex items-center gap-2">
+          <label htmlFor="entity-select" className="text-term-dim shrink-0">INSPECT</label>
+          <select
+            id="entity-select"
+            value={selectedNode ?? ''}
+            onChange={(e) => setSelectedNode(e.target.value || null)}
+            className="flex-1 min-w-0 bg-term-bg border border-term-line text-term-green px-1.5 py-1.5 term-focus"
+          >
+            <option value="">select an entity…</option>
+            {[...activeGraph.nodes]
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .map((n) => (
+                <option key={n.id} value={n.id}>
+                  {n.name} ({typeOf(n.labels).toLowerCase()})
+                </option>
+              ))}
+          </select>
+        </div>
+      )}
+
       {node && (
         <section className="mt-2 border border-term-line p-2 term-line-in" aria-label="Selected entity">
           <p className="text-term-bright">{node.name.toUpperCase()}</p>
           <p className="text-term-dim">
             {typeOf(node.labels).toUpperCase()} · {degree} link{degree === 1 ? '' : 's'}
           </p>
-          <p className="text-term-line truncate">{node.id}</p>
+          <p className="text-term-muted truncate">{node.id}</p>
           <div className="flex flex-wrap gap-3 mt-2">
             <button
               onClick={() => expand(node.id)}

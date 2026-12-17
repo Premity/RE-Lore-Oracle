@@ -20,6 +20,7 @@ export default {
         'term-green': '#9fe8a0',
         'term-bright': '#c8ffc9',
         'term-dim': '#6fae70',
+        'term-muted': '#558a56', // dimmest text colour that still passes 4.5:1
         'term-amber': '#ffb347',
         'term-red': '#ff5a4e',
       },

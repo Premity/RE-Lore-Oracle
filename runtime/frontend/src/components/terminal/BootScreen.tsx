@@ -41,7 +41,7 @@ export default function BootScreen({ queries, onSelect, disabled }: Props) {
   return (
     <div className="max-w-3xl space-y-6">
       <header>
-        <h1 className="font-crt text-4xl sm:text-5xl text-term-bright term-glow leading-none">RE LORE ORACLE</h1>
+        <h2 className="font-crt text-4xl sm:text-5xl text-term-bright term-glow leading-none">RE LORE ORACLE</h2>
         <p className="mt-2 text-sm text-term-dim">
           Graph-augmented retrieval over the Resident Evil wiki: knowledge graph, hybrid vector search,
           cross-encoder reranking and image retrieval, orchestrated with LangGraph.
@@ -69,9 +69,9 @@ export default function BootScreen({ queries, onSelect, disabled }: Props) {
         <>
           <figure className="term-line-in border border-term-line p-3 text-[11px] text-term-dim overflow-x-auto">
             <figcaption className="text-term-amber mb-2">PIPELINE</figcaption>
-            <pre className="leading-5">{`                   ┌─ graph_retrieval ──┐
-classify_query ────┤                    ├── rerank ── [image_retrieval] ── assemble ── generate
-                   └─ vector_retrieval ─┘`}</pre>
+            <pre className="leading-5">{`               ┌ graph_retrieval ─┐
+classify_query ┤                  ├ rerank ─ [image_retrieval] ─ assemble ─ generate
+               └ vector_retrieval ┘`}</pre>
           </figure>
 
           {queries.length > 0 && (

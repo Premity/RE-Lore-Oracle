@@ -121,3 +121,13 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 - The query JSON files in `public/demo/queries/` are the source of truth: edit them directly, then rerun `build_subgraphs.py` if a graph changed.
 - Relation map: the layout now accounts for label size, and a short pass afterwards removes any remaining overlaps.
 
+**Phase 4 — done.** Live at https://premity.github.io/RE-Lore-Oracle/. The fork was renamed from RE-Lore-RAG-System to RE-Lore-Oracle, and the workflow actions were bumped to v5.
+
+**Phase 5 — done**
+- Lighthouse (local production build, mobile simulation): Performance 96, Accessibility 100, Best Practices 100, SEO 100. Performance was 84 before Cytoscape was split out (main bundle 608 KB → 185 KB) and the font stylesheet was made non-blocking.
+- Contrast: added `term-muted` (#558a56, 4.9:1) for the dimmest text. `term-line` (2.5:1) is now used only for borders.
+- Screen readers: the log is no longer a live region that announced every streamed word; a single status message reads "Searching the archive…" / "Answer ready.". There is now one `<h1>`.
+- Keyboard: an INSPECT dropdown in the relation map selects entities without a mouse, and focus rings are visible throughout.
+- The relation map re-fits when its panel resizes, and the boot-screen pipeline diagram no longer overflows.
+- Regression (headless): all 14 queries replay, all 15 images load, select → expand works, the mobile layout is fine, and there are no console errors.
+
