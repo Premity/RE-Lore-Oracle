@@ -11,7 +11,7 @@ jobs:
     name: Lint Python
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v5
         with:
@@ -36,9 +36,9 @@ jobs:
     name: Typecheck Frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
           cache: "npm"
@@ -56,7 +56,7 @@ jobs:
     name: Python Unit Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v5
         with:
@@ -75,10 +75,26 @@ jobs:
     name: Docker Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        # The ML base image (torch, sentence-transformers, open-clip + baked
+        # model weights) needs more room than the runner leaves by default.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+        with:
+          # The default docker-container builder can't see images in the local
+          # store, so FROM re-lore-base would try (and fail) to pull from Docker
+          # Hub. The docker driver builds straight into the local image store.
+          driver: docker
+
+      - name: Build base image
+        # api and clip-service are FROM re-lore-base (see CLAUDE.md).
+        run: bash scripts/build-base.sh cpu
 
       - name: Build runtime images
         run: docker compose build --parallel
