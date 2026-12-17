@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// VITE_BASE sets the public path for static hosting, e.g. "/RE-Lore-RAG-System/"
+// VITE_BASE sets the public path for static hosting, e.g. "/RE-Lore-Oracle/"
 // for GitHub Pages. Defaults to "/" for local dev and Docker.
 const base = process.env.VITE_BASE || '/'
 const isDemo = process.env.VITE_DEMO === 'true'

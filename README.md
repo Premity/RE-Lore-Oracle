@@ -2,7 +2,7 @@
 
 A locally hosted, Dockerized lore exploration system for the Resident Evil franchise. Scrapes wiki data offline, stores structured entity relationships in Neo4j and vector embeddings in Qdrant, and answers questions through a LangGraph-orchestrated RAG pipeline exposed via FastAPI. The frontend is React + TypeScript + Tailwind with a Cytoscape knowledge graph panel, streaming chat, and concept art gallery.
 
-**[▶ Live demo](https://premity.github.io/RE-Lore-RAG-System/)**: a static build of the frontend hosted on GitHub Pages. It replays pre-computed responses (answers, pipeline trace, sources, knowledge graph and concept art) for a fixed set of questions, so it runs without the backend. Toggle between the terminal and classic themes in the header.
+**[▶ Live demo](https://premity.github.io/RE-Lore-Oracle/)**: a static build of the frontend hosted on GitHub Pages. It replays pre-computed responses (answers, pipeline trace, sources, knowledge graph and concept art) for a fixed set of questions, so it runs without the backend. Toggle between the terminal and classic themes in the header.
 
 ## Stack
 
@@ -167,10 +167,10 @@ The frontend can be built as a standalone demo that replays stored responses ins
 ```bash
 cd runtime/frontend
 npm run dev:demo     # local demo at http://localhost:3000
-npm run build:demo   # static build in dist/, base path /RE-Lore-RAG-System/
+npm run build:demo   # static build in dist/, base path /RE-Lore-Oracle/
 ```
 
 - Stored responses live in `runtime/frontend/public/demo/` (`index.json` lists the questions; `queries/*.json` holds each answer, trace, sources, images and graph).
 - `python scripts/demo/build_subgraphs.py` rebuilds the expandable graphs after a query's graph changes.
 - `python scripts/demo/wiki.py fetch-images` downloads the images listed in `scripts/demo/images.json` (needs `ffmpeg`).
-- `.github/workflows/deploy-demo.yml` builds the demo and publishes it to the `gh-pages` branch on push. It only runs on `Premity/RE-Lore-RAG-System`.
+- `.github/workflows/deploy-demo.yml` builds the demo and publishes it to the `gh-pages` branch on push. It only runs on `Premity/RE-Lore-Oracle`.

@@ -2,8 +2,8 @@
 
 A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer is stored and replayed. The answers are written by hand to show what the system is meant to produce.
 
-- **Deploy from:** `Premity/RE-Lore-RAG-System` (fork), served from the `gh-pages` branch
-- **URL:** https://premity.github.io/RE-Lore-RAG-System/ (so Vite's `base` is `/RE-Lore-RAG-System/`)
+- **Deploy from:** `Premity/RE-Lore-Oracle` (fork), served from the `gh-pages` branch
+- **URL:** https://premity.github.io/RE-Lore-Oracle/ (so Vite's `base` is `/RE-Lore-Oracle/`)
 - **Visual direction:** B · Umbrella terminal (see the mockups at https://claude.ai/artifact/TzHeQG2zTxkFEsdzwup8f7)
 - **Work branch:** `feature/gh-pages-demo`, pushed to the fork only
 
@@ -77,8 +77,8 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 
 ## Phase 4 — Deployment
 
-1. Add a `fork` git remote pointing at `Premity/RE-Lore-RAG-System`.
-2. Add `.github/workflows/deploy-demo.yml`. On push to `main` (and on manual run) it runs `npm ci` and `VITE_DEMO=true npm run build` in `runtime/frontend`, then `peaceiris/actions-gh-pages` publishes `dist/` to `gh-pages`. A guard, `if: github.repository == 'Premity/RE-Lore-RAG-System'`, stops it running upstream.
+1. Add a `fork` git remote pointing at `Premity/RE-Lore-Oracle`.
+2. Add `.github/workflows/deploy-demo.yml`. On push to `main` (and on manual run) it runs `npm ci` and `VITE_DEMO=true npm run build` in `runtime/frontend`, then `peaceiris/actions-gh-pages` publishes `dist/` to `gh-pages`. A guard, `if: github.repository == 'Premity/RE-Lore-Oracle'`, stops it running upstream.
 3. Turn on Pages with `gh api` (source: `gh-pages` branch, root).
 4. Add a social preview image, a `favicon`, a meta description, and a link to the demo in the README.
 
