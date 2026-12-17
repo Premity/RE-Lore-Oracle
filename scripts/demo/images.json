@@ -1,0 +1,21 @@
+{
+  "_comment": "Images downloaded by `python scripts/demo/wiki.py fetch-images` into runtime/frontend/public/demo/images/<id>.webp. Captions live in the query JSON files.",
+  "images": [
+    { "id": "jill-re1-concept", "file": "RE1JillConceptArtwork.png" },
+    { "id": "jill-remake-2002", "file": "Jill Full RE1make.png" },
+    { "id": "jill-re3-1999", "file": "Re3 jill valentine render by allan valentine d5w.png" },
+    { "id": "jill-re5-bsaa", "file": "Jill Valentine Official Art.png" },
+    { "id": "jill-re5-battlesuit", "file": "JillDLC.png" },
+    { "id": "jill-revelations", "file": "Jill Valentine Revelations render.png" },
+    { "id": "jill-re3-2020", "file": "RE3R Jill Remake Costume.png" },
+
+    { "id": "tyrant-concept-okamoto", "file": "Okamoto-tyrant.jpg" },
+    { "id": "tyrant-development-chart", "file": "Tyrantdevelopmentchartdarkside.webp" },
+    { "id": "tyrant-t002", "file": "Resident Evil 1 HD Tyrant.png" },
+    { "id": "tyrant-mr-x-re2-2019", "file": "T-501 Tyrant.png" },
+    { "id": "tyrant-super-re2-2019", "file": "Super Tyrant REmake2.jpg" },
+    { "id": "nemesis-re3-1999", "file": "Nemesis-T Type.png" },
+    { "id": "nemesis-re3-2020", "file": "RE3 remake Nemesis key visual.png" },
+    { "id": "tyrant-damnation", "file": "TyrantDamnation.jpg" }
+  ]
+}

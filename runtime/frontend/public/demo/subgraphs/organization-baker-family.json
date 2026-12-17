@@ -1,0 +1,1 @@
+{"nodes":[{"id":"organization-baker-family","labels":["Organization"],"name":"Baker Family","entity_type":"organization"},{"id":"character-jack-baker","labels":["Character"],"name":"Jack Baker","entity_type":"character"}],"edges":[{"source":"character-jack-baker","type":"MEMBER_OF","target":"organization-baker-family"}]}

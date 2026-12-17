@@ -17,6 +17,37 @@ export const TYPE_COLORS: Record<string, string> = {
 const FALLBACK_COLOR = '#6fae70'
 const MAX_NODES = 60
 
+/** Push apart any node boxes that still overlap after the force layout (labels are wide). */
+function resolveOverlaps(cy: cytoscape.Core, gap = 6) {
+  const nodes = cy.nodes().toArray()
+  for (let iter = 0; iter < 40; iter++) {
+    let moved = false
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i].boundingBox({})
+        const b = nodes[j].boundingBox({})
+        const ox = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1) + gap
+        const oy = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1) + gap
+        if (ox <= 0 || oy <= 0) continue
+        moved = true
+        const pa = nodes[i].position()
+        const pb = nodes[j].position()
+        // Separate along the axis needing the smaller push (usually vertical for wide labels).
+        if (oy <= ox) {
+          const d = (pa.y <= pb.y ? -1 : 1) * (oy / 2)
+          nodes[i].position({ x: pa.x, y: pa.y + d })
+          nodes[j].position({ x: pb.x, y: pb.y - d })
+        } else {
+          const d = (pa.x <= pb.x ? -1 : 1) * (ox / 2)
+          nodes[i].position({ x: pa.x + d, y: pa.y })
+          nodes[j].position({ x: pb.x - d, y: pb.y })
+        }
+      }
+    }
+    if (!moved) break
+  }
+}
+
 const typeOf = (labels?: string[]) => labels?.find((l) => l in TYPE_COLORS) ?? labels?.[0] ?? 'Entity'
 
 function mergeGraphs(base: GraphPayload, extra: GraphPayload): GraphPayload {
@@ -66,16 +97,24 @@ export default function RelationMap({ onAsk, disabled }: Props) {
     if (pendingLayout.current || cy.nodes().length === 0) return
     // Lay out into the panel's actual shape (usually tall and narrow) so the
     // fitted graph stays readable instead of shrinking to a square.
-    cy.layout({
+    const layout = cy.layout({
       name: 'cose',
+      nodeDimensionsIncludeLabels: true,
       animate: growing && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       randomize: !growing,
-      nodeRepulsion: () => 12000,
-      idealEdgeLength: () => 60,
+      nodeRepulsion: () => 14000,
+      nodeOverlap: 40,
+      idealEdgeLength: () => 75,
+      gravity: 0.3,
+      numIter: 2500,
       padding: 20,
       boundingBox: { x1: 0, y1: 0, w: width, h: height },
-    } as cytoscape.CoseLayoutOptions).run()
-    if (!growing) cy.fit(undefined, 20)
+    } as cytoscape.CoseLayoutOptions)
+    layout.one('layoutstop', () => {
+      resolveOverlaps(cy)
+      cy.fit(undefined, 20)
+    })
+    layout.run()
   }
 
   const onTap = useCallback((evt: cytoscape.EventObject) => setSelectedNode(evt.target.id()), [setSelectedNode])
@@ -152,6 +191,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
     cy.on('tap', 'node', onTap)
     cy.on('tap', onBgTap)
     cyRef.current = cy
+    if (import.meta.env.DEV) (window as unknown as { __cy?: cytoscape.Core }).__cy = cy // test hook
     const ro = new ResizeObserver(() => {
       cy.resize()
       // A layout computed while the panel was hidden (mobile tabs) has no

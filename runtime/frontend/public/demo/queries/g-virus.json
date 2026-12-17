@@ -1,0 +1,323 @@
+{
+  "id": "g-virus",
+  "query": "What is the G-virus and who created it?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 12,
+      "detail": "entities: G-virus"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 125,
+      "detail": "16 nodes · 18 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 65,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 175,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 4,
+      "detail": "3,847 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2591,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"G-virus\"]",
+    "rerank": [
+      {
+        "title": "William Birkin",
+        "section": "Overview",
+        "score": 0.9,
+        "kept": true
+      },
+      {
+        "title": "Golgotha Virus",
+        "section": "Raccoon City",
+        "score": 0.88,
+        "kept": true
+      },
+      {
+        "title": "Golgotha Virus",
+        "section": "Raccoon City",
+        "score": 0.76,
+        "kept": true
+      },
+      {
+        "title": "Sherry Birkin",
+        "section": "Biography",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Annette Birkin",
+        "section": "Biography",
+        "score": 0.23,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **G-virus** (also known as the *Golgotha Virus*) was created by **William Birkin**, Umbrella's star virologist. It was the most advanced mutagen of his career.\n\n**What it does.** Unlike the t-Virus, which kills the host and reanimates it, \"G\" sets off endless mutation. Its hosts keep growing new mass, organs and eyes in response to damage. A G-host can also reproduce by planting embryos in someone genetically compatible, usually a blood relative.\n\n**The betrayal.** Birkin grew distrustful of Umbrella's board and opened secret talks with the US military. Umbrella sent its **Umbrella Security Service** team, including **HUNK**, to seize the virus. On the night of **22 September 1998**, the team raided **NEST**, Birkin's laboratory beneath Raccoon City, and fatally shot him.\n\n**The outbreak.** Dying, Birkin injected himself with the last sample and mutated into the creature \"G\". He slaughtered the USS team, and t-Virus samples spilled in the fight reached the sewers through rats, helping to start the **Raccoon City outbreak**.\n\n**Family.** His wife **Annette**, who had worked on the research with him, tried to keep it out of Umbrella's hands. G-Birkin then hunted their daughter **Sherry** to implant her. Leon S. Kennedy and Claire Redfield saved her, and she was cured with a vaccine Annette had prepared.",
+  "sources": [
+    {
+      "entity_id": "character-william-birkin",
+      "title": "William Birkin",
+      "section": "Overview",
+      "snippet": "One of the leading scientists behind the t-Virus and discoverer of the Golgotha Virus of which he was head of the research project, he turned against the Umbrella Corporation after failing to…",
+      "source_url": "https://residentevil.fandom.com/wiki/William_Birkin",
+      "score": 0.9
+    },
+    {
+      "entity_id": "virus-golgotha-virus",
+      "title": "Golgotha Virus",
+      "section": "Raccoon City",
+      "snippet": "On the night of September 22, the USS launched an attack on NEST and fatally wounded Dr. Birkin during their recovery mission.",
+      "source_url": "https://residentevil.fandom.com/wiki/Golgotha_Virus",
+      "score": 0.88
+    },
+    {
+      "entity_id": "virus-golgotha-virus",
+      "title": "Golgotha Virus",
+      "section": "Raccoon City",
+      "snippet": "In his dying moments, Dr. Birkin infected himself with a remaining sample of \"G\" and mutated into a powerful G mutant.",
+      "source_url": "https://residentevil.fandom.com/wiki/Golgotha_Virus",
+      "score": 0.76
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "virus-golgotha-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Golgotha Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "character-william-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "William Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-annette-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "Annette Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sherry-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sherry Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-umbrella-security-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Security Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-hunk",
+        "labels": [
+          "Character"
+        ],
+        "name": "HUNK",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-nest",
+        "labels": [
+          "Location"
+        ],
+        "name": "NEST",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ada-wong",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ada Wong",
+        "entity_type": "character"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "virus-golgotha-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "INFECTED_WITH",
+        "target": "virus-golgotha-virus"
+      },
+      {
+        "source": "character-annette-birkin",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-sherry-birkin",
+        "type": "INFECTED_WITH",
+        "target": "virus-golgotha-virus"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "MENTIONS",
+        "target": "character-annette-birkin"
+      },
+      {
+        "source": "character-annette-birkin",
+        "type": "MENTIONS",
+        "target": "character-sherry-birkin"
+      },
+      {
+        "source": "character-hunk",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-security-service"
+      },
+      {
+        "source": "organization-umbrella-security-service",
+        "type": "MEMBER_OF",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-hunk",
+        "type": "ENCOUNTERS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "LOCATED_IN",
+        "target": "location-nest"
+      },
+      {
+        "source": "location-nest",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "ENCOUNTERS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-claire-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "virus-golgotha-virus"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "character-william-birkin"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "character-william-birkin",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      }
+    ]
+  }
+}

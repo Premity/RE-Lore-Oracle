@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-excella-gionne","labels":["Character"],"name":"Excella Gionne","entity_type":"character"},{"id":"organization-tricell","labels":["Organization"],"name":"TRICELL","entity_type":"organization"}],"edges":[{"source":"character-excella-gionne","type":"MEMBER_OF","target":"organization-tricell"}]}

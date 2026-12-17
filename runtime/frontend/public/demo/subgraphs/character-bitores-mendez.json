@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-bitores-mendez","labels":["Character"],"name":"Bitores Méndez","entity_type":"character"},{"id":"organization-los-iluminados","labels":["Organization"],"name":"Los Iluminados","entity_type":"organization"}],"edges":[{"source":"character-bitores-mendez","type":"MEMBER_OF","target":"organization-los-iluminados"}]}

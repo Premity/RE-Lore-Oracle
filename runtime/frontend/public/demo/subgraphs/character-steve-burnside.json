@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-steve-burnside","labels":["Character"],"name":"Steve Burnside","entity_type":"character"},{"id":"virus-t-veronica-virus","labels":["Virus"],"name":"T-Veronica Virus","entity_type":"virus"}],"edges":[{"source":"character-steve-burnside","type":"INFECTED_WITH","target":"virus-t-veronica-virus"}]}

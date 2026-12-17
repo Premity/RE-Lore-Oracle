@@ -1,0 +1,1 @@
+{"nodes":[{"id":"game-resident-evil-revelations","labels":["Game"],"name":"Resident Evil: Revelations","entity_type":"game"},{"id":"character-jill-valentine","labels":["Character"],"name":"Jill Valentine","entity_type":"character"}],"edges":[{"source":"character-jill-valentine","type":"APPEARS_IN","target":"game-resident-evil-revelations"}]}

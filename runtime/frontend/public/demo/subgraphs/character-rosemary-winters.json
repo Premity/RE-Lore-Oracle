@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-rosemary-winters","labels":["Character"],"name":"Rosemary Winters","entity_type":"character"},{"id":"character-ethan-winters","labels":["Character"],"name":"Ethan Winters","entity_type":"character"}],"edges":[{"source":"character-ethan-winters","type":"MENTIONS","target":"character-rosemary-winters"}]}

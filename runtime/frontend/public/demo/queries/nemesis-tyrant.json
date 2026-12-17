@@ -2,90 +2,317 @@
   "id": "nemesis-tyrant",
   "query": "How is Nemesis connected to the Tyrant program?",
   "stages": [
-    { "name": "classify_query", "ms": 11, "detail": "entities: Nemesis, Tyrant" },
-    { "name": "graph_retrieval", "ms": 84, "detail": "14 nodes · 19 edges" },
-    { "name": "vector_retrieval", "ms": 61, "detail": "15 candidates (dense+bm25)" },
-    { "name": "rerank", "ms": 142, "detail": "3 kept ≥ 0.30" },
-    { "name": "image_retrieval", "ms": 96, "detail": "0 matches" },
-    { "name": "assemble_evidence", "ms": 3, "detail": "3,412 chars of evidence" },
-    { "name": "generate_answer", "ms": 2310, "detail": "llama-3.3-70b-versatile" }
+    {
+      "name": "classify_query",
+      "ms": 10,
+      "detail": "entities: Nemesis, Tyrant"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 81,
+      "detail": "14 nodes · 19 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 69,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 124,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 2,
+      "detail": "4,281 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2071,
+      "detail": "llama-3.3-70b-versatile"
+    }
   ],
   "trace": {
     "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Nemesis\", \"Tyrant\"]",
     "rerank": [
-      { "title": "Nemesis-T Type", "section": "Development", "score": 0.91, "kept": true },
-      { "title": "NE-α Parasite", "section": "Overview", "score": 0.84, "kept": true },
-      { "title": "T-103", "section": "Variants", "score": 0.77, "kept": true },
-      { "title": "Nemesis-T Type", "section": "Raccoon City", "score": 0.29, "kept": false },
-      { "title": "Tyrant", "section": "History", "score": 0.22, "kept": false },
-      { "title": "Jill Valentine", "section": "Raccoon City Destruction", "score": 0.11, "kept": false }
+      {
+        "title": "Nemesis-T Type",
+        "section": "Overview",
+        "score": 0.91,
+        "kept": true
+      },
+      {
+        "title": "NE-α Type",
+        "section": "Overview",
+        "score": 0.84,
+        "kept": true
+      },
+      {
+        "title": "Tyrant",
+        "section": "Later production",
+        "score": 0.71,
+        "kept": true
+      },
+      {
+        "title": "Nemesis-T Type",
+        "section": "Raccoon City",
+        "score": 0.29,
+        "kept": false
+      },
+      {
+        "title": "Jill Valentine",
+        "section": "Raccoon's destruction (1998)",
+        "score": 0.17,
+        "kept": false
+      },
+      {
+        "title": "Tyrant (T-103 Model)",
+        "section": "Gallery",
+        "score": 0.08,
+        "kept": false
+      }
     ]
   },
-  "answer": "**Nemesis** is a direct product of Umbrella's Tyrant program. Specifically, the **Nemesis-T Type** is a **T-103 Tyrant** with an **NE-α parasite** implanted in it.\n\n**The Tyrant line.** Umbrella's Tyrants were mass-produced bioweapons grown from the **t-Virus**. They were strong and very hard to kill, but they could only follow simple orders. The T-103 was the production model.\n\n**The NE-α parasite.** Umbrella's European branch developed a parasite that takes over a host's central nervous system. Implanted in a T-103, it gave the Tyrant intelligence for the first time. Nemesis could follow complex orders, track specific people, and use weapons such as a rocket launcher.\n\n**Field test.** In late September 1998, during the **Raccoon City** outbreak, Umbrella released Nemesis to eliminate the surviving members of **S.T.A.R.S.**, who knew about Umbrella's bioweapon research. It killed **Brad Vickers** and then pursued **Jill Valentine** across the city. Each defeat made it mutate further. Jill finally destroyed it at Umbrella's disposal facility outside the city.",
+  "answer": "**Nemesis** is a direct product of Umbrella's Tyrant program. The **Nemesis-T Type** was made by surgically implanting an **NE-α parasite** into a **T-103 Tyrant** body. It was the culmination of the Nemesis Project at **Umbrella Europe's No. 6 Laboratory**.\n\n**The Tyrant line.** Tyrants were Umbrella's flagship bioweapons, built on the **t-Virus**. They were extremely tough, but the virus degraded their minds, so they could only follow simple orders. The T-103 was the mass-production model.\n\n**The NE-α parasite.** Umbrella Europe engineered NE-α to solve that problem. A successful parasite gave its host human-level intelligence and self-awareness, and could even make it handle weapons.\n\n**Field test.** Several Nemesis units were produced, but only one, **Nemesis-T02**, is known to have seen combat. Umbrella dropped it into **Raccoon City** in September 1998 to eliminate the last two S.T.A.R.S. members in the city, **Brad Vickers** and **Jill Valentine**. Nicknamed the \"Pursuer\", it killed Brad and hunted Jill across the city. When its Tyrant body was destroyed, the parasite mutated out of control, and Jill finished it with an experimental railgun at Umbrella's disposal plant.",
   "sources": [
     {
       "entity_id": "enemy-nemesis-t-type",
       "title": "Nemesis-T Type",
-      "section": "Development",
-      "snippet": "The Nemesis-T Type was a Tyrant-based B.O.W. developed by Umbrella Europe, created by implanting an NE-α Parasite into a T-103 host…",
+      "section": "Overview",
+      "snippet": "Nemesis-T Type (ネメシス-Ｔ型, nemeshishu-tī-gata) was a series of experimental Bio Organic Weapons created by Umbrella Europe's No. 6 Laboratory, and was the culmination of the Nemesis Project,…",
       "source_url": "https://residentevil.fandom.com/wiki/Nemesis-T_Type",
       "score": 0.91
     },
     {
-      "entity_id": "enemy-ne-alpha-parasite",
-      "title": "NE-α Parasite",
+      "entity_id": "enemy-ne-type",
+      "title": "NE-α Type",
       "section": "Overview",
-      "snippet": "A parasitic organism engineered to take control of its host's central nervous system, granting a B.O.W. the intelligence to carry out complex orders…",
-      "source_url": "https://residentevil.fandom.com/wiki/NE-%CE%B1_Parasite",
+      "snippet": "Though useless for its physical capacity as a B.O.W., the Nemesis Project staff created this species as a work-around for brain damage and mental degradation, a common result of t-Virus infection.",
+      "source_url": "https://residentevil.fandom.com/wiki/NE-%CE%B1_Type",
       "score": 0.84
     },
     {
-      "entity_id": "enemy-t-103",
-      "title": "T-103",
-      "section": "Variants",
-      "snippet": "The T-103 was Umbrella's mass-production Tyrant model, later used as the host body for the Nemesis-T Type…",
-      "source_url": "https://residentevil.fandom.com/wiki/T-103",
-      "score": 0.77
+      "entity_id": "enemy-tyrant",
+      "title": "Tyrant",
+      "section": "Later production",
+      "snippet": "With the creation of the first Tyrants and the ε strain, Umbrella finally gained the ability to mass-produce B.O.W.s.",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant",
+      "score": 0.71
     }
   ],
   "images": [],
   "graph": {
     "nodes": [
-      { "id": "enemy-nemesis-t-type", "labels": ["Enemy"], "name": "Nemesis-T Type", "entity_type": "enemy" },
-      { "id": "enemy-t-103", "labels": ["Enemy"], "name": "T-103", "entity_type": "enemy" },
-      { "id": "enemy-tyrant", "labels": ["Enemy"], "name": "Tyrant", "entity_type": "enemy" },
-      { "id": "enemy-ne-alpha-parasite", "labels": ["Enemy"], "name": "NE-α Parasite", "entity_type": "enemy" },
-      { "id": "virus-t-virus", "labels": ["Virus"], "name": "t-Virus", "entity_type": "virus" },
-      { "id": "organization-umbrella-corporation", "labels": ["Organization"], "name": "Umbrella Corporation", "entity_type": "organization" },
-      { "id": "organization-umbrella-europe", "labels": ["Organization"], "name": "Umbrella Europe", "entity_type": "organization" },
-      { "id": "organization-s-t-a-r-s", "labels": ["Organization"], "name": "S.T.A.R.S.", "entity_type": "organization" },
-      { "id": "character-jill-valentine", "labels": ["Character"], "name": "Jill Valentine", "entity_type": "character" },
-      { "id": "character-brad-vickers", "labels": ["Character"], "name": "Brad Vickers", "entity_type": "character" },
-      { "id": "character-carlos-oliveira", "labels": ["Character"], "name": "Carlos Oliveira", "entity_type": "character" },
-      { "id": "location-raccoon-city", "labels": ["Location"], "name": "Raccoon City", "entity_type": "location" },
-      { "id": "game-resident-evil-3-nemesis", "labels": ["Game"], "name": "Resident Evil 3: Nemesis", "entity_type": "game" },
-      { "id": "game-resident-evil-3", "labels": ["Game"], "name": "Resident Evil 3 (2020)", "entity_type": "game" }
+      {
+        "id": "enemy-nemesis-t-type",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Nemesis-T Type",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-tyrant-t-103-model",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant (T-103 Model)",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-tyrant",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-ne-type",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "NE-α Type",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-umbrella-europe",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Europe",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-special-tactics-and-rescue-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Special Tactics and Rescue Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-brad-vickers",
+        "labels": [
+          "Character"
+        ],
+        "name": "Brad Vickers",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-carlos-oliveira",
+        "labels": [
+          "Character"
+        ],
+        "name": "Carlos Oliveira",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "game-resident-evil-3-nemesis",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3: Nemesis",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-2020",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3 (2020)",
+        "entity_type": "game"
+      }
     ],
     "edges": [
-      { "source": "enemy-nemesis-t-type", "type": "MENTIONS", "target": "enemy-t-103" },
-      { "source": "enemy-nemesis-t-type", "type": "MENTIONS", "target": "enemy-ne-alpha-parasite" },
-      { "source": "enemy-nemesis-t-type", "type": "MENTIONS", "target": "enemy-tyrant" },
-      { "source": "enemy-t-103", "type": "MENTIONS", "target": "enemy-tyrant" },
-      { "source": "enemy-tyrant", "type": "INFECTED_WITH", "target": "virus-t-virus" },
-      { "source": "enemy-nemesis-t-type", "type": "INFECTED_WITH", "target": "virus-t-virus" },
-      { "source": "enemy-nemesis-t-type", "type": "CREATED_BY", "target": "organization-umbrella-europe" },
-      { "source": "enemy-ne-alpha-parasite", "type": "CREATED_BY", "target": "organization-umbrella-europe" },
-      { "source": "enemy-tyrant", "type": "CREATED_BY", "target": "organization-umbrella-corporation" },
-      { "source": "organization-umbrella-europe", "type": "MENTIONS", "target": "organization-umbrella-corporation" },
-      { "source": "character-jill-valentine", "type": "ENCOUNTERS", "target": "enemy-nemesis-t-type" },
-      { "source": "character-carlos-oliveira", "type": "ENCOUNTERS", "target": "enemy-nemesis-t-type" },
-      { "source": "character-brad-vickers", "type": "ENCOUNTERS", "target": "enemy-nemesis-t-type" },
-      { "source": "character-jill-valentine", "type": "MEMBER_OF", "target": "organization-s-t-a-r-s" },
-      { "source": "character-brad-vickers", "type": "MEMBER_OF", "target": "organization-s-t-a-r-s" },
-      { "source": "enemy-nemesis-t-type", "type": "APPEARS_IN", "target": "game-resident-evil-3-nemesis" },
-      { "source": "enemy-nemesis-t-type", "type": "APPEARS_IN", "target": "game-resident-evil-3" },
-      { "source": "location-raccoon-city", "type": "FEATURED_IN", "target": "game-resident-evil-3-nemesis" },
-      { "source": "character-jill-valentine", "type": "APPEARS_IN", "target": "game-resident-evil-3-nemesis" }
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant-t-103-model"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "MENTIONS",
+        "target": "enemy-ne-type"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant"
+      },
+      {
+        "source": "enemy-tyrant-t-103-model",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-europe"
+      },
+      {
+        "source": "enemy-ne-type",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-europe"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "organization-umbrella-europe",
+        "type": "MENTIONS",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "ENCOUNTERS",
+        "target": "enemy-nemesis-t-type"
+      },
+      {
+        "source": "character-carlos-oliveira",
+        "type": "ENCOUNTERS",
+        "target": "enemy-nemesis-t-type"
+      },
+      {
+        "source": "character-brad-vickers",
+        "type": "ENCOUNTERS",
+        "target": "enemy-nemesis-t-type"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-brad-vickers",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-nemesis"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-2020"
+      },
+      {
+        "source": "location-raccoon-city",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-3-nemesis"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-nemesis"
+      }
     ]
   }
 }

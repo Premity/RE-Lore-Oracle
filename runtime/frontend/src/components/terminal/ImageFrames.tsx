@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ImageResult } from '../../types'
 
-function frameId(img: ImageResult, i: number) {
-  const digits = img.image_id.replace(/\D/g, '').slice(-4)
-  return `IMG_${(digits || String(i + 1)).padStart(4, '0')}`
+/** Stable archive-style frame number derived from the image id. */
+function frameId(img: ImageResult) {
+  let h = 0
+  for (const ch of img.image_id) h = (h * 31 + ch.charCodeAt(0)) % 10000
+  return `IMG_${String(h).padStart(4, '0')}`
 }
 
 /** Retrieved images as archive frames; click to open a full-screen viewer. */
@@ -34,20 +36,20 @@ export default function ImageFrames({ images }: { images: ImageResult[] }) {
           <li key={img.image_id}>
             <button
               onClick={() => setOpen(i)}
-              className="group block w-36 border border-term-line bg-term-panel text-left hover:border-term-green term-focus"
+              className="group block w-32 border border-term-line bg-term-panel text-left hover:border-term-green term-focus"
               aria-label={`Open image: ${img.caption}`}
             >
-              <div className="h-24 overflow-hidden bg-black">
+              <div className="h-44 overflow-hidden bg-black">
                 <img
                   src={img.path}
                   alt=""
                   loading="lazy"
-                  className="w-full h-full object-cover opacity-80 grayscale-[35%] sepia-[20%] group-hover:opacity-100 group-hover:grayscale-0 group-hover:sepia-0 transition"
+                  className="w-full h-full object-cover object-top opacity-80 grayscale-[35%] sepia-[20%] group-hover:opacity-100 group-hover:grayscale-0 group-hover:sepia-0 transition"
                   onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')}
                 />
               </div>
               <p className="px-1.5 py-1 text-[10px] text-term-dim truncate">
-                {frameId(img, i)} · {img.caption}
+                {frameId(img)} · {img.caption}
               </p>
             </button>
           </li>
@@ -70,7 +72,7 @@ export default function ImageFrames({ images }: { images: ImageResult[] }) {
             <img src={current.path} alt={current.caption} className="block max-w-[90vw] max-h-[78vh] object-contain mx-auto" />
             <figcaption className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 text-xs border-t border-term-line">
               <span>
-                <span className="text-term-amber">{frameId(current, open)}</span> · {current.caption}
+                <span className="text-term-amber">{frameId(current)}</span> · {current.caption}
               </span>
               <span className="flex gap-3">
                 {images.length > 1 && (

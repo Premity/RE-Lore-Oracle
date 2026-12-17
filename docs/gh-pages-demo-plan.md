@@ -114,3 +114,10 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 - Backend fix: `/graph/{id}` used to return `id=""` for every node (it read `node.get("element_id")`, a property that doesn't exist). It now reuses `_serialise_graph` from `/query`.
 - Checked with headless screenshots at 1440×900 and 390×844, in both themes, with no console errors
 
+**Phase 3 — done** (not yet committed)
+- All 14 answers are written and checked against the wiki articles. Every source link resolves to a real page, and every snippet is a real sentence from that page.
+- Images (15, about 770 KB as WebP) are listed in `scripts/demo/images.json` and downloaded with `python scripts/demo/wiki.py fetch-images`; credits are in `public/demo/images/CREDITS.md`. As in the real pipeline, only questions with a visual keyword (Jill, Tyrant art) run image retrieval.
+- Expandable subgraphs are derived from the merged query graphs with `python scripts/demo/build_subgraphs.py` (101 entities, 200 relations).
+- The query JSON files in `public/demo/queries/` are the source of truth: edit them directly, then rerun `build_subgraphs.py` if a graph changed.
+- Relation map: the layout now accounts for label size, and a short pass afterwards removes any remaining overlaps.
+

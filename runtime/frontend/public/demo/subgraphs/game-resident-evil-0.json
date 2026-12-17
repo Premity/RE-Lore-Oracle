@@ -1,0 +1,1 @@
+{"nodes":[{"id":"game-resident-evil-0","labels":["Game"],"name":"Resident Evil 0","entity_type":"game"},{"id":"character-rebecca-chambers","labels":["Character"],"name":"Rebecca Chambers","entity_type":"character"}],"edges":[{"source":"character-rebecca-chambers","type":"APPEARS_IN","target":"game-resident-evil-0"}]}

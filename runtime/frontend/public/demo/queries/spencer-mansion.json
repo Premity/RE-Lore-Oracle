@@ -1,0 +1,323 @@
+{
+  "id": "spencer-mansion",
+  "query": "What happened at the Spencer Mansion?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 13,
+      "detail": "entities: Spencer Mansion"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 130,
+      "detail": "16 nodes · 18 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 71,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 158,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "3,799 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2469,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Spencer Mansion\"]",
+    "rerank": [
+      {
+        "title": "Mansion Incident",
+        "section": "Overview",
+        "score": 0.93,
+        "kept": true
+      },
+      {
+        "title": "Mansion Incident",
+        "section": "Aftermath",
+        "score": 0.87,
+        "kept": true
+      },
+      {
+        "title": "Mansion Incident",
+        "section": "Background",
+        "score": 0.71,
+        "kept": true
+      },
+      {
+        "title": "Spencer Mansion",
+        "section": "Layout",
+        "score": 0.25,
+        "kept": false
+      },
+      {
+        "title": "Tyrant (T-002 Model)",
+        "section": "Overview",
+        "score": 0.22,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **Mansion Incident** was the t-Virus outbreak at the **Spencer Mansion** in the **Arklay Mountains**, outside Raccoon City, between **May and July 1998**. It is where the series begins.\n\n**The leak.** Beneath the mansion sat Umbrella's secret **Arklay Laboratory**. In May 1998 the t-Virus escaped through the facility. Researchers, test subjects and animals turned into monsters, and the infection spread into the surrounding forest, behind a wave of grisly \"cannibal\" murders around Raccoon City.\n\n**S.T.A.R.S. goes in.** In late July, the Raccoon police's S.T.A.R.S. unit was sent to investigate. **Bravo Team** went first and was torn apart. **Alpha Team**, with **Chris Redfield**, **Jill Valentine**, **Barry Burton** and captain **Albert Wesker**, was driven into the mansion by infected dogs.\n\n**Betrayal.** Wesker was secretly working for Umbrella. He had led his own team into the mansion as live test subjects, and released the **T-002 Tyrant** on them.\n\n**Ending.** **Rebecca Chambers** triggered the self-destruct, which destroyed the lab and the mansion. **Chris, Jill, Barry, Rebecca** and pilot **Brad Vickers** escaped by helicopter, and Wesker also secretly survived. More than 120 people died in the attack on the lab alone. The survivors' warnings about Umbrella went unheeded until Raccoon City fell two months later.",
+  "sources": [
+    {
+      "entity_id": "location-mansion-incident",
+      "title": "Mansion Incident",
+      "section": "Overview",
+      "snippet": "Raccoon City was a nearby town surrounded by a mountain range named Arklay, the so called \"Home of Umbrella\" was soon home to bizarre murder cases that involved human cannibalism.",
+      "source_url": "https://residentevil.fandom.com/wiki/Mansion_Incident",
+      "score": 0.93
+    },
+    {
+      "entity_id": "location-mansion-incident",
+      "title": "Mansion Incident",
+      "section": "Aftermath",
+      "snippet": "The incident ultimately resulted in the total destruction of the entire underground laboratory, as well as its sheltering mansion complex after RPD rookie officer/field medic Rebecca Chambers…",
+      "source_url": "https://residentevil.fandom.com/wiki/Mansion_Incident",
+      "score": 0.87
+    },
+    {
+      "entity_id": "location-mansion-incident",
+      "title": "Mansion Incident",
+      "section": "Background",
+      "snippet": "Some 127 deaths were the result of the attack on the Arklay Laboratory itself, including seventy-eight Umbrella employees, twenty-three test subjects, twenty civilians and seven Raccoon City…",
+      "source_url": "https://residentevil.fandom.com/wiki/Mansion_Incident",
+      "score": 0.71
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "location-mansion-incident",
+        "labels": [
+          "Location"
+        ],
+        "name": "Mansion Incident",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-spencer-mansion",
+        "labels": [
+          "Location"
+        ],
+        "name": "Spencer Mansion",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-arklay-laboratory",
+        "labels": [
+          "Location"
+        ],
+        "name": "Arklay Laboratory",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-arklay-mountains",
+        "labels": [
+          "Location"
+        ],
+        "name": "Arklay Mountains",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-special-tactics-and-rescue-service",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Special Tactics and Rescue Service",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "enemy-tyrant-t-002-model",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant (T-002 Model)",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-barry-burton",
+        "labels": [
+          "Character"
+        ],
+        "name": "Barry Burton",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-rebecca-chambers",
+        "labels": [
+          "Character"
+        ],
+        "name": "Rebecca Chambers",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-brad-vickers",
+        "labels": [
+          "Character"
+        ],
+        "name": "Brad Vickers",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "game-resident-evil-1996-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (1996 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-0",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 0",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-barry-burton",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-rebecca-chambers",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-brad-vickers",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MEMBER_OF",
+        "target": "organization-special-tactics-and-rescue-service"
+      },
+      {
+        "source": "location-mansion-incident",
+        "type": "LOCATED_IN",
+        "target": "location-spencer-mansion"
+      },
+      {
+        "source": "location-arklay-laboratory",
+        "type": "LOCATED_IN",
+        "target": "location-spencer-mansion"
+      },
+      {
+        "source": "location-spencer-mansion",
+        "type": "LOCATED_IN",
+        "target": "location-arklay-mountains"
+      },
+      {
+        "source": "location-arklay-laboratory",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "location-mansion-incident",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "ENCOUNTERS",
+        "target": "enemy-tyrant-t-002-model"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "enemy-tyrant-t-002-model"
+      },
+      {
+        "source": "enemy-tyrant-t-002-model",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "location-spencer-mansion",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "character-rebecca-chambers",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-0"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "character-jill-valentine",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-1996-game"
+      }
+    ]
+  }
+}

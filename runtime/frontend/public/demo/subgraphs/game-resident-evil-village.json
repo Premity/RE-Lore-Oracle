@@ -1,0 +1,1 @@
+{"nodes":[{"id":"game-resident-evil-village","labels":["Game"],"name":"Resident Evil Village","entity_type":"game"},{"id":"character-ethan-winters","labels":["Character"],"name":"Ethan Winters","entity_type":"character"}],"edges":[{"source":"character-ethan-winters","type":"APPEARS_IN","target":"game-resident-evil-village"}]}

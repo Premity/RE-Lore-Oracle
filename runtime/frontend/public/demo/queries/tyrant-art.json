@@ -1,0 +1,307 @@
+{
+  "id": "tyrant-art",
+  "query": "Show me concept art of the Tyrant family.",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: Tyrant"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 70,
+      "detail": "12 nodes · 12 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 47,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 157,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 125,
+      "detail": "8 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "3,182 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2267,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Tyrant\"]",
+    "rerank": [
+      {
+        "title": "Tyrant",
+        "section": "Early development",
+        "score": 0.89,
+        "kept": true
+      },
+      {
+        "title": "Tyrant",
+        "section": "Later production",
+        "score": 0.84,
+        "kept": true
+      },
+      {
+        "title": "T-00",
+        "section": "Overview",
+        "score": 0.76,
+        "kept": true
+      },
+      {
+        "title": "Super Tyrant",
+        "section": "Biology",
+        "score": 0.26,
+        "kept": false
+      },
+      {
+        "title": "Nemesis-T Type",
+        "section": "Gallery",
+        "score": 0.21,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "Here are the visual records for Umbrella's **Tyrant** line, from the first prototypes to the mass-produced models.\n\n- **Original artwork**: a feature on the Tyrant from the original *Resident Evil* era, showing the exposed heart and the long claw that became the line's signature.\n- **Development chart**: an in-universe chart tracing how the Tyrant Project branched into the T-103 series, Nemesis and later lines.\n- **T-002 (Resident Evil, 1996)**: the Arklay Laboratory prototype released during the Mansion Incident. The Tyrant Project began in **1988**, and only T-001, T-002 and T-011 survived development.\n- **T-00 \"Mr. X\" (Resident Evil 2, 2019)**: a T-103 production unit in its limiter coat, dropped into the Raccoon Police Department to recover the G-virus sample.\n- **Super Tyrant (RE2, 2019)**: what a T-103 becomes when its limiter is destroyed and it mutates freely.\n- **Nemesis-T Type (1999 and 2020)**: a T-103 controlled by an NE-α parasite. Both versions are shown.\n- **Damnation Tyrant**: the T-103 variant from the 2012 CG film.\n\nMost Tyrants made after 1998 were modified clones of **T-002**. That is why the family shares the same towering build, grey skin and visible heart.",
+  "sources": [
+    {
+      "entity_id": "enemy-tyrant",
+      "title": "Tyrant",
+      "section": "Early development",
+      "snippet": "The Tyrant Project began in 1988 with the intent on creating an advanced Bio Organic Weapon for military use.",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant",
+      "score": 0.89
+    },
+    {
+      "entity_id": "enemy-tyrant",
+      "title": "Tyrant",
+      "section": "Later production",
+      "snippet": "Most new Tyrants engineered after the start of the Mansion Incident were modified clones of T-002, though there were other parallel developments.",
+      "source_url": "https://residentevil.fandom.com/wiki/Tyrant",
+      "score": 0.84
+    },
+    {
+      "entity_id": "enemy-t-00",
+      "title": "T-00",
+      "section": "Overview",
+      "snippet": "T-00 was one of six within the T-103 series that were airlifted into the city, and was given instructions to recover a G-virus Sample from the pendant of Sherry Birkin and kill any surviving…",
+      "source_url": "https://residentevil.fandom.com/wiki/T-00",
+      "score": 0.76
+    }
+  ],
+  "images": [
+    {
+      "image_id": "tyrant-concept-okamoto",
+      "path": "demo/images/tyrant-concept-okamoto.webp",
+      "caption": "Tyrant artwork · Resident Evil era"
+    },
+    {
+      "image_id": "tyrant-development-chart",
+      "path": "demo/images/tyrant-development-chart.webp",
+      "caption": "Tyrant development chart"
+    },
+    {
+      "image_id": "tyrant-t002",
+      "path": "demo/images/tyrant-t002.webp",
+      "caption": "T-002 Tyrant · Resident Evil"
+    },
+    {
+      "image_id": "tyrant-mr-x-re2-2019",
+      "path": "demo/images/tyrant-mr-x-re2-2019.webp",
+      "caption": "T-00 \"Mr. X\" · Resident Evil 2 (2019)"
+    },
+    {
+      "image_id": "tyrant-super-re2-2019",
+      "path": "demo/images/tyrant-super-re2-2019.webp",
+      "caption": "Super Tyrant · Resident Evil 2 (2019)"
+    },
+    {
+      "image_id": "nemesis-re3-1999",
+      "path": "demo/images/nemesis-re3-1999.webp",
+      "caption": "Nemesis-T Type · Resident Evil 3: Nemesis (1999)"
+    },
+    {
+      "image_id": "nemesis-re3-2020",
+      "path": "demo/images/nemesis-re3-2020.webp",
+      "caption": "Nemesis · Resident Evil 3 (2020)"
+    },
+    {
+      "image_id": "tyrant-damnation",
+      "path": "demo/images/tyrant-damnation.webp",
+      "caption": "Tyrant · Resident Evil: Damnation (2012)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "enemy-tyrant",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-tyrant-t-002-model",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant (T-002 Model)",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-tyrant-t-103-model",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Tyrant (T-103 Model)",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-t-00",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "T-00",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-super-tyrant",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Super Tyrant",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "enemy-nemesis-t-type",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Nemesis-T Type",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "game-resident-evil-1996-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil (1996 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-3-nemesis",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 3: Nemesis",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-damnation",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Damnation",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "enemy-tyrant-t-002-model",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant"
+      },
+      {
+        "source": "enemy-tyrant-t-103-model",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant"
+      },
+      {
+        "source": "enemy-t-00",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant-t-103-model"
+      },
+      {
+        "source": "enemy-super-tyrant",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant-t-103-model"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "MENTIONS",
+        "target": "enemy-tyrant-t-103-model"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "INFECTED_WITH",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "enemy-tyrant-t-002-model",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-1996-game"
+      },
+      {
+        "source": "enemy-t-00",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "enemy-super-tyrant",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "enemy-nemesis-t-type",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-3-nemesis"
+      },
+      {
+        "source": "enemy-tyrant",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-damnation"
+      }
+    ]
+  }
+}

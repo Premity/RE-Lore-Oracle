@@ -1,0 +1,1 @@
+{"nodes":[{"id":"organization-ndipaya","labels":["Organization"],"name":"Ndipaya","entity_type":"organization"},{"id":"virus-progenitor-virus","labels":["Virus"],"name":"Progenitor Virus","entity_type":"virus"}],"edges":[{"source":"virus-progenitor-virus","type":"MENTIONS","target":"organization-ndipaya"}]}

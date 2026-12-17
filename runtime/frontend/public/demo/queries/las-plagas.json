@@ -1,0 +1,289 @@
+{
+  "id": "las-plagas",
+  "query": "Trace the origin of Las Plagas.",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 8,
+      "detail": "entities: Las Plagas"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 133,
+      "detail": "13 nodes · 16 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 52,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 155,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 5,
+      "detail": "2,895 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2281,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Las Plagas\"]",
+    "rerank": [
+      {
+        "title": "Las Plagas",
+        "section": "Origins",
+        "score": 0.92,
+        "kept": true
+      },
+      {
+        "title": "Los Iluminados",
+        "section": "History",
+        "score": 0.81,
+        "kept": true
+      },
+      {
+        "title": "Las Plagas",
+        "section": "Modern history",
+        "score": 0.77,
+        "kept": true
+      },
+      {
+        "title": "Ganado",
+        "section": "Biology",
+        "score": 0.24,
+        "kept": false
+      },
+      {
+        "title": "Ramón Salazar, 8th Count of Valdelobos",
+        "section": "Biography",
+        "score": 0.21,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Las Plagas** are parasitic organisms with prehistoric origins. Their ruins beneath **Salazar Castle** in Spain may date back to the Neolithic age, and some sources suggest the species itself is hundreds of millions of years old.\n\n**Sealed away.** Centuries ago, the local cult **Los Iluminados** worshipped the parasite. Count **Gregorio Salazar** led a crusade against them and sealed the surviving Plagas in caves beneath a mound. He built a fortress over them, and his descendants served as its castellans to stop the parasites escaping.\n\n**Rediscovery.** Around the turn of the millennium, **Osmund Saddler** found the Plagas. He was descended from one of the original banished believers. He revived Los Iluminados and turned the cult into a paramilitary bioweapons programme. With **Ramón Salazar**, the 8th castellan, and the village chief **Bitores Méndez**, he infected the people of **Valdelobos** and turned them into **Ganados**.\n\n**2004.** The cult kidnapped **Ashley Graham**, the US President's daughter, to infect her and gain influence in Washington. **Leon S. Kennedy** rescued her and destroyed the cult, while **Ada Wong** escaped with a sample for Albert Wesker. That sample let **TRICELL** create the refined Type 2 and Type 3 Plagas used in Africa in 2009.",
+  "sources": [
+    {
+      "entity_id": "virus-las-plagas",
+      "title": "Las Plagas",
+      "section": "Origins",
+      "snippet": "Surviving Plagas were sealed within caves beneath a mound, separated from the nearby village by a deep valley trench and a large body of water.",
+      "source_url": "https://residentevil.fandom.com/wiki/Las_Plagas",
+      "score": 0.92
+    },
+    {
+      "entity_id": "organization-los-iluminados",
+      "title": "Los Iluminados",
+      "section": "History",
+      "snippet": "Following a 2004 American-led operation to rescue Ashley Graham, Valdelobos has been sealed by the Spanish government, and surviving Los Iluminados members continued on in exile once more.",
+      "source_url": "https://residentevil.fandom.com/wiki/Los_Iluminados",
+      "score": 0.81
+    },
+    {
+      "entity_id": "virus-las-plagas",
+      "title": "Las Plagas",
+      "section": "Modern history",
+      "snippet": "Around the turn of the millennium, Osmund Saddler, who descended from one of the original banished ganados on a nearby island, discovered the Plagas and devised plans to utilize them for personal…",
+      "source_url": "https://residentevil.fandom.com/wiki/Las_Plagas",
+      "score": 0.77
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "virus-las-plagas",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Las Plagas",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-los-iluminados",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Los Iluminados",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-osmund-saddler",
+        "labels": [
+          "Character"
+        ],
+        "name": "Osmund Saddler",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ramon-salazar-8th-count-of-valdelobos",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ramón Salazar, 8th Count of Valdelobos",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-bitores-mendez",
+        "labels": [
+          "Character"
+        ],
+        "name": "Bitores Méndez",
+        "entity_type": "character"
+      },
+      {
+        "id": "enemy-ganado",
+        "labels": [
+          "Enemy"
+        ],
+        "name": "Ganado",
+        "entity_type": "enemy"
+      },
+      {
+        "id": "location-valdelobos",
+        "labels": [
+          "Location"
+        ],
+        "name": "Valdelobos",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-salazar-castle",
+        "labels": [
+          "Location"
+        ],
+        "name": "Salazar Castle",
+        "entity_type": "location"
+      },
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ashley-graham",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ashley Graham",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ada-wong",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ada Wong",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-tricell",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TRICELL",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-4-2005",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 4 (2005)",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-osmund-saddler",
+        "type": "MEMBER_OF",
+        "target": "organization-los-iluminados"
+      },
+      {
+        "source": "character-ramon-salazar-8th-count-of-valdelobos",
+        "type": "MEMBER_OF",
+        "target": "organization-los-iluminados"
+      },
+      {
+        "source": "character-bitores-mendez",
+        "type": "MEMBER_OF",
+        "target": "organization-los-iluminados"
+      },
+      {
+        "source": "virus-las-plagas",
+        "type": "CREATED_BY",
+        "target": "organization-los-iluminados"
+      },
+      {
+        "source": "enemy-ganado",
+        "type": "INFECTED_WITH",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "character-osmund-saddler",
+        "type": "INFECTED_WITH",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "character-ramon-salazar-8th-count-of-valdelobos",
+        "type": "INFECTED_WITH",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "virus-las-plagas",
+        "type": "MENTIONS",
+        "target": "location-salazar-castle"
+      },
+      {
+        "source": "location-salazar-castle",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "location-valdelobos",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "ENCOUNTERS",
+        "target": "character-osmund-saddler"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-ashley-graham"
+      },
+      {
+        "source": "character-ashley-graham",
+        "type": "INFECTED_WITH",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "character-ada-wong",
+        "type": "MENTIONS",
+        "target": "virus-las-plagas"
+      },
+      {
+        "source": "virus-las-plagas",
+        "type": "CREATED_BY",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2005"
+      }
+    ]
+  }
+}

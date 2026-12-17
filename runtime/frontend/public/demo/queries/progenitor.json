@@ -1,0 +1,290 @@
+{
+  "id": "progenitor",
+  "query": "What is the Progenitor virus and what came from it?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 12,
+      "detail": "entities: Progenitor"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 101,
+      "detail": "13 nodes · 15 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 79,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 141,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 2,
+      "detail": "3,791 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2316,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Progenitor\"]",
+    "rerank": [
+      {
+        "title": "Progenitor Virus",
+        "section": "Overview",
+        "score": 0.9,
+        "kept": true
+      },
+      {
+        "title": "Stairway to the Sun",
+        "section": "Overview",
+        "score": 0.79,
+        "kept": true
+      },
+      {
+        "title": "T-Veronica Virus",
+        "section": "Initial research",
+        "score": 0.62,
+        "kept": true
+      },
+      {
+        "title": "Uroboros Virus",
+        "section": "Biology",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Tyrant Virus",
+        "section": "History",
+        "score": 0.24,
+        "kept": false
+      },
+      {
+        "title": "Ndipaya",
+        "section": "Culture",
+        "score": 0.09,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "The **Progenitor Virus** is the ancestor of nearly every bioweapon in the series. It is an RNA-based virus that can rewrite a host's DNA and force sudden evolution.\n\n**Origin.** Its natural host is a rare flower, the **Stairway to the Sun**, which grew in the ruins of an ancient underground garden in **West Africa**. The **Ndipaya** tribe had lived alongside it since the Neolithic era, revering and fearing the flower. **Oswell E. Spencer** discovered the virus there on **4 December 1966**, and Umbrella was founded two years later to exploit it.\n\n**What came from it:**\n- **t-Virus**: James Marcus's work to tame the Progenitor's lethality. It became Umbrella's core weapon, behind the zombies, Tyrants and the Raccoon City disaster.\n- **T-Veronica**: Alexia Ashford's strain. She combined the Progenitor family with a retrovirus found in queen ants to preserve the host's intelligence.\n- **G-virus**: William Birkin's mutagen, developed out of Umbrella's t-Virus research.\n- **Uroboros**: Albert Wesker and **TRICELL** returned to the original flowers in Africa to build a virus meant to cull humanity and leave only the \"worthy\". It was unleashed in Kijuju in 2009.\n\nAlmost every outbreak in the series can be traced back to that one flower.",
+  "sources": [
+    {
+      "entity_id": "virus-progenitor-virus",
+      "title": "Progenitor Virus",
+      "section": "Overview",
+      "snippet": "Its natural host was a rare species of flower that grew among the ruins of an ancient garden in West Africa.",
+      "source_url": "https://residentevil.fandom.com/wiki/Progenitor_Virus",
+      "score": 0.9
+    },
+    {
+      "entity_id": "location-stairway-to-the-sun",
+      "title": "Stairway to the Sun",
+      "section": "Overview",
+      "snippet": "Native to West Africa, the plant grew naturally in the Sun Garden of the ancient Ndipaya Kingdom and served as the natural host of the Progenitor Virus.",
+      "source_url": "https://residentevil.fandom.com/wiki/Stairway_to_the_Sun",
+      "score": 0.79
+    },
+    {
+      "entity_id": "virus-t-veronica-virus",
+      "title": "T-Veronica Virus",
+      "section": "Initial research",
+      "snippet": "The basis of t-Veronica research came from the discovery of a retrovirus that existed within the genome of some ant queens.",
+      "source_url": "https://residentevil.fandom.com/wiki/T-Veronica_Virus",
+      "score": 0.62
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "virus-progenitor-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Progenitor Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-tyrant-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Tyrant Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-t-veronica-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "T-Veronica Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-golgotha-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Golgotha Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "virus-uroboros-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Uroboros Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "location-stairway-to-the-sun",
+        "labels": [
+          "Location"
+        ],
+        "name": "Stairway to the Sun",
+        "entity_type": "location"
+      },
+      {
+        "id": "organization-ndipaya",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Ndipaya",
+        "entity_type": "organization"
+      },
+      {
+        "id": "character-oswell-e-spencer",
+        "labels": [
+          "Character"
+        ],
+        "name": "Oswell E. Spencer",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-james-marcus",
+        "labels": [
+          "Character"
+        ],
+        "name": "James Marcus",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-umbrella-corporation",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Umbrella Corporation",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-tricell",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TRICELL",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "virus-progenitor-virus",
+        "type": "MENTIONS",
+        "target": "location-stairway-to-the-sun"
+      },
+      {
+        "source": "virus-progenitor-virus",
+        "type": "MENTIONS",
+        "target": "organization-ndipaya"
+      },
+      {
+        "source": "character-oswell-e-spencer",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "character-james-marcus",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "virus-tyrant-virus",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "virus-t-veronica-virus",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "virus-golgotha-virus",
+        "type": "MENTIONS",
+        "target": "virus-tyrant-virus"
+      },
+      {
+        "source": "virus-uroboros-virus",
+        "type": "MENTIONS",
+        "target": "virus-progenitor-virus"
+      },
+      {
+        "source": "virus-uroboros-virus",
+        "type": "CREATED_BY",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "virus-uroboros-virus"
+      },
+      {
+        "source": "virus-tyrant-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "virus-golgotha-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "virus-t-veronica-virus",
+        "type": "CREATED_BY",
+        "target": "organization-umbrella-corporation"
+      },
+      {
+        "source": "virus-uroboros-virus",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "location-stairway-to-the-sun",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-5"
+      }
+    ]
+  }
+}
