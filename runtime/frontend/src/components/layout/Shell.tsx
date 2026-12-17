@@ -3,6 +3,7 @@ import Sidebar from './Sidebar'
 import BackgroundVideo from './BackgroundVideo'
 import ChatWindow from '../chat/ChatWindow'
 import GraphViewer from '../graph/GraphViewer'
+import TerminalShell from '../terminal/TerminalShell'
 import { useAppStore } from '../../store/appStore'
 import { useStreaming } from '../../hooks/useStreaming'
 import { useDeepLink } from '../../hooks/useDeepLink'
@@ -13,9 +14,11 @@ export default function Shell() {
   const { sendQuery } = useStreaming()
   useDeepLink(sendQuery)
 
+  if (theme === 'terminal') return <TerminalShell sendQuery={sendQuery} />
+
   return (
-    <div className="flex flex-col h-full text-re-text" data-theme={theme}>
-      {theme === 'classic' && <BackgroundVideo />}
+    <div className="flex flex-col h-full text-re-text">
+      <BackgroundVideo />
       <Header />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar onSelect={sendQuery} />

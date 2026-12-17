@@ -11,7 +11,6 @@ import type {
   PipelineTrace,
   Source,
   StreamToken,
-  Suggestion,
 } from '../../types'
 import { MATCH_THRESHOLD, prepareIndex, rankMatches, type DemoIndexEntry } from './matcher'
 
@@ -149,14 +148,14 @@ async function* replayStages(stages: DemoStage[]): AsyncGenerator<StreamToken> {
   }
 }
 
-function fallbackAnswer(input: string, suggestions: Suggestion[]): string {
-  const list = suggestions.map((s, i) => `  [${String(i + 1).padStart(2, '0')}] ${s.query}`).join('\n')
+/** Suggestions are delivered separately (rendered as buttons), not in the text. */
+function fallbackAnswer(input: string): string {
   return (
-    `NO INDEXED RECORD MATCHES "${input.trim()}".\n\n` +
+    `**NO INDEXED RECORD MATCHES** "${input.trim()}".\n\n` +
     `This is a static demo: answers are pre-computed for a fixed set of case files, ` +
-    `so free-form questions outside that set can't be answered here. ` +
+    `so questions outside that set can't be answered here. ` +
     `The full system runs the live pipeline against Neo4j, Qdrant and Llama 3.3.\n\n` +
-    `Closest records on file:\n${list}`
+    `Closest records on file:`
   )
 }
 
@@ -171,7 +170,7 @@ export async function* streamQuery(query: string): AsyncGenerator<StreamToken> {
     yield { stage: 'classify_query', status: 'running' }
     await sleep(220)
     yield { stage: 'classify_query', status: 'done', ms: 9, detail: 'no indexed entities matched' }
-    const answer = fallbackAnswer(query, suggestions)
+    const answer = fallbackAnswer(query)
     yield* streamText(answer)
     yield {
       done: true,

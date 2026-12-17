@@ -105,3 +105,12 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 - `#q=` links (`useDeepLink`); sidebar reads `public/demo/index.json` in demo mode
 - `VITE_BASE`, plus `npm run dev:demo` and `npm run build:demo`
 - Seed data: `index.json` (all 14 questions) and `queries/nemesis-tyrant.json`. The other 13 come in Phase 3.
+
+**Phase 2 — done** (not yet committed)
+- `src/components/terminal/`: `TerminalShell` (three panels on lg+, tabs on mobile), `TerminalHeader`, `QueryIndex`, `BootScreen`, `TerminalMessage` (prompt line, `BootLog`, dossier answer, `--verbose` → `VerbosePanel`), `SourceList`, `ImageFrames` (full-screen viewer), `TerminalInput` (↑/↓ history), `RelationMap` (styled Cytoscape, focus node, click-to-expand, QUERY button)
+- `Markdown.tsx`, a small renderer used by both themes (no innerHTML)
+- `useQueryList` hook, shared by the classic sidebar and the terminal index
+- Theme CSS in `index.css`: scanlines, vignette, flicker, cursor; all turned off under reduced motion
+- Backend fix: `/graph/{id}` used to return `id=""` for every node (it read `node.get("element_id")`, a property that doesn't exist). It now reuses `_serialise_graph` from `/query`.
+- Checked with headless screenshots at 1440×900 and 390×844, in both themes, with no console errors
+

@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException
 
+from app.routers.query import _serialise_graph
 from app.services.neo4j_service import neo4j_service
 
 router = APIRouter(prefix="/graph", tags=["graph"])
@@ -21,21 +22,6 @@ async def get_entity_subgraph(entity_id: str):
     if not records:
         raise HTTPException(status_code=404, detail="Entity not found")
 
-    nodes: list[dict] = []
-    edges: list[dict] = []
-    seen_nodes: set[str] = set()
-    seen_edges: set[tuple] = set()
-
-    for record in records:
-        for node in record.get("nodes", []):
-            nid = str(node.get("element_id", ""))
-            if nid not in seen_nodes:
-                seen_nodes.add(nid)
-                nodes.append({"id": nid, "labels": node.get("labels", []), **node.get("properties", {})})
-        for rel in record.get("relationships", []):
-            key = (str(rel.get("start_node_element_id")), rel.get("type"), str(rel.get("end_node_element_id")))
-            if key not in seen_edges:
-                seen_edges.add(key)
-                edges.append({"source": key[0], "type": key[1], "target": key[2]})
-
-    return {"nodes": nodes, "edges": edges}
+    # Same serialiser as /query, so expanded nodes share ids/names with the
+    # query graph and merge cleanly in the UI.
+    return _serialise_graph(records)

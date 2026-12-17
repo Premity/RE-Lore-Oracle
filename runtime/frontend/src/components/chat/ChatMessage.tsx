@@ -2,6 +2,7 @@ import type { ChatMessage as ChatMessageType } from '../../types'
 import SourcePanel from './SourcePanel'
 import ImageGallery from '../media/ImageGallery'
 import PipelineTrace from './PipelineTrace'
+import Markdown from '../terminal/Markdown'
 import { useChat } from '../../hooks/useChat'
 
 interface ChatMessageProps {
@@ -24,7 +25,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
           <div className="space-y-3">
             {message.stages && <PipelineTrace stages={message.stages} />}
             <div
-              className={`px-4 py-3 rounded text-sm leading-relaxed whitespace-pre-wrap border ${
+              className={`px-4 py-3 rounded text-sm leading-relaxed border ${
                 isError
                   ? 'bg-re-surface-2 border-red-900 text-red-400'
                   : 'bg-re-surface-2 border-re-border text-re-text'
@@ -37,7 +38,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                 </span>
               ) : (
                 <>
-                  {message.content}
+                  <Markdown text={message.content} tone="classic" />
                   {message.isStreaming && (
                     <span className="inline-block w-1.5 h-4 bg-re-red ml-0.5 animate-pulse" />
                   )}

@@ -1,19 +1,5 @@
-import { useEffect, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
-import { IS_DEMO, listDemoQueries } from '../../api'
-
-const LIVE_QUERIES = [
-  "Who is connected to Umbrella through direct employment and outbreak events?",
-  "Which games connect Leon S. Kennedy and Ada Wong?",
-  "What enemies are related to Tyrant lineage?",
-  "What does Jill Valentine look like across different games?",
-  "Which concept art items relate to Nemesis?",
-]
-
-interface QueryItem {
-  query: string
-  label?: string
-}
+import { useQueryList } from '../../hooks/useQueryList'
 
 interface SidebarProps {
   onSelect?: (query: string) => void
@@ -22,16 +8,7 @@ interface SidebarProps {
 export default function Sidebar({ onSelect }: SidebarProps) {
   const { messages, isStreaming } = useAppStore()
   const lastUserQuery = [...messages].reverse().find((m) => m.role === 'user')?.content
-  const [queries, setQueries] = useState<QueryItem[]>(
-    IS_DEMO ? [] : LIVE_QUERIES.map((query) => ({ query })),
-  )
-
-  useEffect(() => {
-    if (!IS_DEMO) return
-    listDemoQueries()
-      .then((entries) => setQueries(entries.map((e) => ({ query: e.query, label: e.label }))))
-      .catch(() => setQueries([]))
-  }, [])
+  const queries = useQueryList()
 
   return (
     <aside className="w-64 border-r border-re-border bg-re-surface-2 bg-opacity-40 flex flex-col shrink-0">
