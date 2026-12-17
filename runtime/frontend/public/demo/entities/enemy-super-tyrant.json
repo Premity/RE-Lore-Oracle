@@ -1,0 +1,11 @@
+{
+ "id": "enemy-super-tyrant",
+ "title": "Super Tyrant",
+ "summary": "The Super Tyrant is the result of excessive mutation in a Tyrant model, caused by the removal of its Power Limiter.",
+ "section": "Overview",
+ "url": "https://residentevil.fandom.com/wiki/Super_Tyrant",
+ "image": {
+  "path": "demo/images/tyrant-super-re2-2019.webp",
+  "caption": "Super Tyrant · Resident Evil 2 (2019)"
+ }
+}

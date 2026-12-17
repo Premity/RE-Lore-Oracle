@@ -60,3 +60,6 @@ data/logs/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# demo builder cache
+scripts/demo/.cache/

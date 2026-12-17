@@ -3,6 +3,7 @@
 // Data lives in public/demo/ and is fetched lazily.
 
 import type {
+  EntityRecord,
   GraphEdge,
   GraphNode,
   GraphPayload,
@@ -203,6 +204,23 @@ export async function* streamQuery(query: string): AsyncGenerator<StreamToken> {
 }
 
 // ── other endpoints ─────────────────────────────────────────────────────────
+
+/** Lead text for an entity, pre-extracted from the wiki (public/demo/entities/). */
+export async function fetchEntityRecord(entityId: string): Promise<EntityRecord | null> {
+  const res = await fetch(`${DATA_ROOT}entities/${encodeURIComponent(entityId)}.json`)
+  // A missing file is a 404 on Pages, but dev servers answer with index.html: treat
+  // anything that isn't JSON as "no record".
+  if (res.ok && res.headers.get('content-type')?.includes('json')) {
+    const rec = (await res.json()) as EntityRecord
+    return rec.image ? { ...rec, image: { ...rec.image, path: resolveAsset(rec.image.path) } } : rec
+  }
+  // Not every entity in the graph has bundled text: say so plainly.
+  return {
+    id: entityId,
+    title: entityId,
+    note: 'DEMO MODE · FULL RECORD UNAVAILABLE. This entity is mapped in the knowledge graph, but its article text is not bundled with the static demo.',
+  }
+}
 
 export async function fetchEntitySubgraph(entityId: string): Promise<{ nodes: GraphNode[]; edges: GraphEdge[] }> {
   const res = await fetch(`${DATA_ROOT}subgraphs/${encodeURIComponent(entityId)}.json`)
