@@ -12,14 +12,9 @@ import json
 import logging
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING
-
 from neo4j import AsyncGraphDatabase
 
 from app.utils.checkpoint import IngestCheckpoint
-
-if TYPE_CHECKING:
-    from neo4j import AsyncDriver
 
 logger = logging.getLogger(__name__)
 
