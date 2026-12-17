@@ -1,0 +1,88 @@
+{
+  "queries": [
+    {
+      "id": "nemesis-tyrant",
+      "query": "How is Nemesis connected to the Tyrant program?",
+      "label": "NEMESIS / TYRANT",
+      "keywords": ["Nemesis", "Nemesis-T Type", "Tyrant", "T-103", "NE-alpha", "NE-α", "parasite", "pursuer", "S.T.A.R.S.", "Jill Valentine"]
+    },
+    {
+      "id": "leon-ada",
+      "query": "Which games connect Leon S. Kennedy and Ada Wong?",
+      "label": "LEON ⇄ ADA",
+      "keywords": ["Leon", "Leon S. Kennedy", "Kennedy", "Ada", "Ada Wong", "Wong", "relationship"]
+    },
+    {
+      "id": "umbrella-founders",
+      "query": "Who founded Umbrella Corporation?",
+      "label": "UMBRELLA FOUNDERS",
+      "keywords": ["Umbrella", "Umbrella Corporation", "founded", "founder", "Spencer", "Oswell E. Spencer", "Edward Ashford", "James Marcus"]
+    },
+    {
+      "id": "jill-appearance",
+      "query": "What does Jill Valentine look like across the games?",
+      "label": "JILL VALENTINE · VISUAL",
+      "keywords": ["Jill", "Jill Valentine", "Valentine", "look", "appearance", "outfit", "design", "costume"]
+    },
+    {
+      "id": "las-plagas",
+      "query": "Trace the origin of Las Plagas.",
+      "label": "LAS PLAGAS ORIGIN",
+      "keywords": ["Las Plagas", "Plaga", "Plagas", "Los Iluminados", "Saddler", "Osmund Saddler", "Salazar", "Ganado", "origin"]
+    },
+    {
+      "id": "progenitor",
+      "query": "What is the Progenitor virus and what came from it?",
+      "label": "PROGENITOR VIRUS",
+      "keywords": ["Progenitor", "Progenitor virus", "Stairway of the Sun", "Africa", "t-Virus", "Uroboros", "Mother Virus"]
+    },
+    {
+      "id": "wesker",
+      "query": "Who is Albert Wesker and how did his allegiances change?",
+      "label": "ALBERT WESKER",
+      "keywords": ["Wesker", "Albert Wesker", "Albert", "traitor", "allegiance", "betrayal", "Wesker Children"]
+    },
+    {
+      "id": "spencer-mansion",
+      "query": "What happened at the Spencer Mansion?",
+      "label": "SPENCER MANSION",
+      "keywords": ["Spencer Mansion", "mansion", "Mansion Incident", "Arklay", "Arklay Mountains", "Alpha Team", "Bravo Team", "1998"]
+    },
+    {
+      "id": "ashford-twins",
+      "query": "Who are the Ashford twins?",
+      "label": "ASHFORD TWINS",
+      "keywords": ["Ashford", "Alexia", "Alfred", "Alexia Ashford", "Alfred Ashford", "twins", "T-Veronica", "Veronica", "Rockfort"]
+    },
+    {
+      "id": "g-virus",
+      "query": "What is the G-virus and who created it?",
+      "label": "G-VIRUS",
+      "keywords": ["G-virus", "G virus", "Birkin", "William Birkin", "Annette Birkin", "Sherry", "G-Type"]
+    },
+    {
+      "id": "raccoon-city-end",
+      "query": "How did the Raccoon City incident end?",
+      "label": "RACCOON CITY · FINAL DAYS",
+      "keywords": ["Raccoon City", "Raccoon", "destruction", "missile", "sterilization", "Operation", "outbreak", "1998"]
+    },
+    {
+      "id": "ethan-mold",
+      "query": "Who is Ethan Winters and what is the Mold?",
+      "label": "ETHAN WINTERS / THE MOLD",
+      "keywords": ["Ethan", "Ethan Winters", "Winters", "Mold", "Megamycete", "Eveline", "Miranda", "Baker", "Mia", "Rose"]
+    },
+    {
+      "id": "bsaa",
+      "query": "What is the BSAA and how was it formed?",
+      "label": "BSAA FORMATION",
+      "keywords": ["BSAA", "B.S.A.A.", "Bioterrorism Security Assessment Alliance", "formed", "founding members", "Global Pharmaceutical Consortium"]
+    },
+    {
+      "id": "tyrant-art",
+      "query": "Show me concept art of the Tyrant family.",
+      "label": "TYRANT CONCEPT ART",
+      "keywords": ["concept art", "Tyrant", "Tyrants", "Mr. X", "T-00", "T-002", "T-103", "Super Tyrant", "art", "pictures", "images"]
+    }
+  ]
+}

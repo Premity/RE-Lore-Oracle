@@ -43,6 +43,8 @@ async def rerank(state: GraphState) -> GraphState:
             _RERANKER_EXECUTOR, _cross_encoder.predict, pairs
         )
         ranked = sorted(zip(scores, text_results), key=lambda x: x[0], reverse=True)
+        # Attach the cross-encoder score so the API can surface it per source.
+        ranked = [(score, {**r, "rerank_score": float(score)}) for score, r in ranked]
         above_threshold = [r for score, r in ranked if score >= 0.3]
         reranked = (above_threshold or [ranked[0][1]])[:_TOP_K]
         top_score = ranked[0][0] if ranked else 0.0

@@ -1,5 +1,5 @@
 import { useAppStore } from '../store/appStore'
-import { fetchEntitySubgraph } from '../api/client'
+import { fetchEntitySubgraph } from '../api'
 
 export function useGraph() {
   const { activeGraph, selectedNode, setActiveGraph, setSelectedNode } = useAppStore()

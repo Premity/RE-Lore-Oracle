@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:demo": "tsc && VITE_DEMO=true VITE_BASE=/RE-Lore-RAG-System/ vite build",
+    "dev:demo": "VITE_DEMO=true vite",
     "preview": "vite preview",
     "lint": "tsc --noEmit"
   },

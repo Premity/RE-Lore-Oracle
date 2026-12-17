@@ -1,16 +1,21 @@
 import Header from './Header'
 import Sidebar from './Sidebar'
+import BackgroundVideo from './BackgroundVideo'
 import ChatWindow from '../chat/ChatWindow'
 import GraphViewer from '../graph/GraphViewer'
 import { useAppStore } from '../../store/appStore'
 import { useStreaming } from '../../hooks/useStreaming'
+import { useDeepLink } from '../../hooks/useDeepLink'
 
 export default function Shell() {
   const activeGraph = useAppStore((s) => s.activeGraph)
+  const theme = useAppStore((s) => s.theme)
   const { sendQuery } = useStreaming()
+  useDeepLink(sendQuery)
 
   return (
-    <div className="flex flex-col h-full text-re-text">
+    <div className="flex flex-col h-full text-re-text" data-theme={theme}>
+      {theme === 'classic' && <BackgroundVideo />}
       <Header />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar onSelect={sendQuery} />
