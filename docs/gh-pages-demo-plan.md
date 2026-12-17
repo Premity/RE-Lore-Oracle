@@ -5,7 +5,7 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 - **Deploy from:** `Premity/RE-Lore-Oracle` (fork), served from the `gh-pages` branch
 - **URL:** https://premity.github.io/RE-Lore-Oracle/ (so Vite's `base` is `/RE-Lore-Oracle/`)
 - **Visual direction:** B · Umbrella terminal (see the mockups at https://claude.ai/artifact/TzHeQG2zTxkFEsdzwup8f7)
-- **Work branch:** `feature/gh-pages-demo`, pushed to the fork only
+- **Work branch:** `demo`, pushed to the fork only
 
 ---
 
@@ -98,7 +98,7 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 
 ## Progress
 
-**Phase 1 — done** (branch `feature/gh-pages-demo`, not committed)
+**Phase 1 — done** (branch `demo`, not committed)
 - `src/api/index.ts` picks the live or demo client; `src/api/demo/{client,matcher}.ts`
 - Stage events added to the real backend (`routers/query.py`), and the rerank score is passed through to sources (`nodes/rerank.py`)
 - Theme state in the store; `BackgroundVideo` only renders for `classic`; a basic theme toggle in the header

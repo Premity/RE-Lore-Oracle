@@ -6,7 +6,7 @@ name: Deploy demo to GitHub Pages
 
 on:
   push:
-    branches: [feature/gh-pages-demo]  # deploys only from the deployment branch, never main
+    branches: [demo]  # deploys only from the deployment branch, never main
     paths:
       - runtime/frontend/**
       - .github/workflows/deploy-demo.yml

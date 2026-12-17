@@ -173,4 +173,4 @@ npm run build:demo   # static build in dist/, base path /RE-Lore-Oracle/
 - Stored responses live in `runtime/frontend/public/demo/` (`index.json` lists the questions; `queries/*.json` holds each answer, trace, sources, images and graph).
 - `python scripts/demo/build_subgraphs.py` rebuilds the expandable graphs after a query's graph changes.
 - `python scripts/demo/wiki.py fetch-images` downloads the images listed in `scripts/demo/images.json` (needs `ffmpeg`).
-- `.github/workflows/deploy-demo.yml` builds the demo and publishes it to the `gh-pages` branch on push to `feature/gh-pages-demo` (the deployment branch; `main` holds only the app). It only runs on `Premity/RE-Lore-Oracle`.
+- `.github/workflows/deploy-demo.yml` builds the demo and publishes it to the `gh-pages` branch on push to `demo` (the deployment branch; `main` holds only the app). It only runs on `Premity/RE-Lore-Oracle`.
