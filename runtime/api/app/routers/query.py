@@ -1,4 +1,5 @@
 import json
+import time
 
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
@@ -28,10 +29,25 @@ async def _stream_response(query: str):
     }
 
     final_state: GraphState | None = None
+    started: dict[str, float] = {}
 
     async for event in compiled_graph.astream_events(initial_state, version="v2"):
         kind = event.get("event")
-        if kind == "on_chat_model_stream":
+        name = event.get("name")
+        if name in _PIPELINE_NODES and kind in ("on_chain_start", "on_chain_end"):
+            if kind == "on_chain_start":
+                started[name] = time.perf_counter()
+                stage = {"stage": name, "status": "running"}
+            else:
+                ms = round((time.perf_counter() - started.get(name, time.perf_counter())) * 1000)
+                stage = {
+                    "stage": name,
+                    "status": "done",
+                    "ms": ms,
+                    "detail": _stage_detail(name, event["data"].get("output")),
+                }
+            yield f"data: {json.dumps(stage)}\n\n"
+        elif kind == "on_chat_model_stream":
             chunk = event["data"].get("chunk")
             if chunk and chunk.content:
                 yield f"data: {json.dumps({'token': chunk.content})}\n\n"
@@ -50,6 +66,40 @@ async def _stream_response(query: str):
             ),
         }
         yield f"data: {json.dumps(payload)}\n\n"
+
+
+_PIPELINE_NODES = {
+    "classify_query",
+    "graph_retrieval",
+    "vector_retrieval",
+    "rerank",
+    "image_retrieval",
+    "assemble_evidence",
+    "generate_answer",
+}
+
+
+def _stage_detail(name: str, output) -> str:
+    """One-line human summary of a node's output for the UI's pipeline trace."""
+    if not isinstance(output, dict):
+        return ""
+    if name == "classify_query":
+        hints = output.get("entity_hints") or []
+        return f"entities: {', '.join(hints)}" if hints else "no entity hints"
+    if name == "graph_retrieval":
+        recs = output.get("graph_results") or []
+        n_nodes = sum(len(r.get("nodes", [])) for r in recs)
+        n_edges = sum(len(r.get("relationships", [])) for r in recs)
+        return f"{n_nodes} nodes · {n_edges} edges"
+    if name == "vector_retrieval":
+        return f"{len(output.get('text_results') or [])} candidates (dense+bm25)"
+    if name == "rerank":
+        return f"{len(output.get('text_results') or [])} kept ≥ 0.30"
+    if name == "image_retrieval":
+        return f"{len(output.get('image_results') or [])} matches"
+    if name == "assemble_evidence":
+        return f"{len(output.get('evidence') or '')} chars of evidence"
+    return ""
 
 
 def _serialise_images(image_results: list) -> list[dict]:
@@ -85,6 +135,7 @@ def _serialise_sources(text_results: list) -> list[dict]:
             "section": r.get("section", ""),
             "snippet": (r.get("parent_text") or r.get("chunk_text") or r.get("text", ""))[:200],
             "source_url": r.get("source_url", ""),
+            "score": r.get("rerank_score"),
         })
     return out
 
