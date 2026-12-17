@@ -69,7 +69,6 @@ jobs:
       - name: Run tests
         working-directory: runtime/api
         run: pytest tests/ -v --tb=short
-        continue-on-error: true  # tests directory scaffolded in later phases
 
   docker-build:
     name: Docker Build
