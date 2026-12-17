@@ -97,3 +97,16 @@ export interface ChatMessage {
 }
 
 export type Theme = 'classic' | 'terminal'
+
+/** Readable record for one graph entity, shown in the relation map's record panel. */
+export interface EntityRecord {
+  id: string
+  title: string
+  /** Lead text from the entity's article; absent when no text is stored. */
+  summary?: string
+  section?: string
+  url?: string
+  image?: { path: string; caption: string }
+  /** Shown in place of the summary when it is absent (e.g. a demo notice). */
+  note?: string
+}
