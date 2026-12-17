@@ -1,4 +1,4 @@
-import type { StreamToken, GraphNode, GraphEdge } from '../types'
+import type { StreamToken, GraphNode, GraphEdge, EntityRecord } from '../types'
 
 const BASE = '/api'
 
@@ -38,6 +38,22 @@ export async function fetchEntitySubgraph(entityId: string): Promise<{ nodes: Gr
   const res = await fetch(`${BASE}/graph/${entityId}`)
   if (!res.ok) throw new Error(`Graph fetch failed: ${res.statusText}`)
   return res.json()
+}
+
+/** Lead text for an entity from GET /entity/{id} (first stored lore chunk in Qdrant). */
+export async function fetchEntityRecord(entityId: string): Promise<EntityRecord | null> {
+  const res = await fetch(`${BASE}/entity/${encodeURIComponent(entityId)}`)
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`Entity fetch failed: ${res.statusText}`)
+  const p = (await res.json()) as Record<string, string | undefined>
+  const text = (p.parent_text || p.chunk_text || '').trim()
+  return {
+    id: entityId,
+    title: p.title || entityId,
+    summary: text ? (text.length > 700 ? `${text.slice(0, 697).replace(/\s+\S*$/, '')}…` : text) : undefined,
+    section: p.section,
+    url: p.source_url,
+  }
 }
 
 export async function searchEntities(q: string): Promise<{ results: unknown[] }> {

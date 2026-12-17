@@ -10,6 +10,7 @@ const api = IS_DEMO ? demo : live
 
 export const streamQuery = api.streamQuery
 export const fetchEntitySubgraph = api.fetchEntitySubgraph
+export const fetchEntityRecord = api.fetchEntityRecord
 export const searchEntities = api.searchEntities
 export const healthCheck = api.healthCheck
 

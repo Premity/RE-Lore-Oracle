@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import cytoscape from 'cytoscape'
 import { useAppStore } from '../../store/appStore'
 import { fetchEntitySubgraph } from '../../api'
+import EntityRecordPanel from './EntityRecordPanel'
 import type { GraphPayload } from '../../types'
 
 // Each type differs in lightness as well as hue so they stay distinguishable.
@@ -82,6 +83,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
   const cyRef = useRef<cytoscape.Core | null>(null)
   const { activeGraph, selectedNode, setSelectedNode, setActiveGraph, messages } = useAppStore()
   const pendingLayout = useRef(false)
+  const [mapOpen, setMapOpen] = useState(true)
   const [expandState, setExpandState] = useState<{ id: string; status: 'loading' | 'empty' } | null>(null)
 
   // The answer's top-ranked source is the focus entity, outlined in red.
@@ -272,21 +274,32 @@ export default function RelationMap({ onAsk, disabled }: Props) {
   }
 
   const node = activeGraph?.nodes.find((n) => n.id === selectedNode)
-  const degree = node ? activeGraph!.edges.filter((e) => e.source === node.id || e.target === node.id).length : 0
   const types = [...new Set(activeGraph?.nodes.map((n) => typeOf(n.labels)) ?? [])]
 
   return (
     <div className="flex flex-col h-full min-h-0 text-xs">
-      <div className="flex items-baseline justify-between mb-2">
+      <div className="flex items-baseline justify-between gap-2 mb-2">
         <p className="text-term-amber">&gt; RELATION_MAP</p>
-        {activeGraph && (
-          <p className="text-term-dim tabular-nums">
-            {activeGraph.nodes.length}n · {activeGraph.edges.length}e
-          </p>
-        )}
+        <div className="flex items-baseline gap-3">
+          {activeGraph && (
+            <p className="text-term-dim tabular-nums">
+              {activeGraph.nodes.length}n · {activeGraph.edges.length}e
+            </p>
+          )}
+          <button
+            onClick={() => setMapOpen((o) => !o)}
+            aria-expanded={mapOpen}
+            aria-controls="relation-map-canvas"
+            className="text-term-green hover:text-term-bright term-focus"
+          >
+            [ {mapOpen ? '− HIDE MAP' : '+ SHOW MAP'} ]
+          </button>
+        </div>
       </div>
 
-      <div className="relative flex-1 min-h-[240px] border border-term-line">
+      {/* Hidden (not unmounted) when collapsed, so Cytoscape keeps its state; the
+          ResizeObserver re-fits or re-lays it out when it becomes visible again. */}
+      <div id="relation-map-canvas" className={`relative flex-1 min-h-[200px] border border-term-line ${mapOpen ? '' : 'hidden'}`}>
         <div ref={containerRef} className="absolute inset-0" role="img" aria-label="Knowledge graph of entities related to the answer" />
         {!activeGraph && (
           <p className="absolute inset-0 grid place-items-center text-term-muted px-4 text-center">
@@ -297,7 +310,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
         )}
       </div>
 
-      {types.length > 0 && (
+      {types.length > 0 && mapOpen && (
         <ul className="flex flex-wrap gap-x-3 gap-y-1 mt-2" aria-label="Legend">
           {types.map((t) => (
             <li key={t} className="flex items-center gap-1.5 text-term-dim">
@@ -329,33 +342,25 @@ export default function RelationMap({ onAsk, disabled }: Props) {
         </div>
       )}
 
-      {node && (
-        <section className="mt-2 border border-term-line p-2 term-line-in" aria-label="Selected entity">
-          <p className="text-term-bright">{node.name.toUpperCase()}</p>
-          <p className="text-term-dim">
-            {typeOf(node.labels).toUpperCase()} · {degree} link{degree === 1 ? '' : 's'}
-          </p>
-          <p className="text-term-muted truncate">{node.id}</p>
-          <div className="flex flex-wrap gap-3 mt-2">
-            <button
-              onClick={() => expand(node.id)}
-              disabled={expandState?.status === 'loading'}
-              className="text-term-amber hover:text-term-bright disabled:opacity-50 term-focus"
-            >
-              [ {expandState?.id === node.id && expandState.status === 'loading' ? 'EXPANDING…' : 'EXPAND'} ]
-            </button>
-            <button
-              onClick={() => onAsk(`Tell me about ${node.name}`)}
-              disabled={disabled}
-              className="text-term-amber hover:text-term-bright disabled:opacity-50 term-focus"
-            >
-              [ QUERY ]
-            </button>
-          </div>
-          {expandState?.id === node.id && expandState.status === 'empty' && (
-            <p className="mt-1 text-term-dim">no further records on file</p>
-          )}
-        </section>
+      {node && activeGraph ? (
+        <div className={`mt-2 border border-term-line p-2.5 overflow-y-auto min-h-0 ${mapOpen ? 'max-h-[45%] shrink-0' : 'flex-1'}`}>
+          <EntityRecordPanel
+            node={node}
+            graph={activeGraph}
+            typeOf={typeOf}
+            colorOf={(t) => TYPE_COLORS[t] ?? FALLBACK_COLOR}
+            onSelect={setSelectedNode}
+            onExpand={() => expand(node.id)}
+            onQuery={() => onAsk(`Tell me about ${node.name}`)}
+            expandLabel={expandState?.id === node.id && expandState.status === 'loading' ? 'EXPANDING…' : 'EXPAND'}
+            expandNote={expandState?.id === node.id && expandState.status === 'empty' ? 'no further records on file' : undefined}
+            disabled={disabled}
+          />
+        </div>
+      ) : (
+        !mapOpen && (
+          <p className="mt-3 text-term-muted">select an entity to open its record</p>
+        )
       )}
     </div>
   )
