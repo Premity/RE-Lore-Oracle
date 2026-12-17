@@ -34,11 +34,16 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     fi; \
     echo "Installing torch variant: $VARIANT"; \
     if [ "$VARIANT" = "cpu" ]; then \
-        pip install torch==2.6.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu; \
+        # torchvision must come from the CPU index too: open-clip-torch needs it,
+        # and the PyPI torchvision drags in a CUDA torch (+~9 GB of nvidia libs).
+        # Pin both so the later install can't swap them out.
+        pip install torch==2.6.0+cpu torchvision==0.21.0+cpu --index-url https://download.pytorch.org/whl/cpu && \
+        printf 'torch==2.6.0+cpu\ntorchvision==0.21.0+cpu\n' > /tmp/torch-pins.txt && \
+        pip install -c /tmp/torch-pins.txt -r requirements-base.txt --extra-index-url https://download.pytorch.org/whl/cpu; \
     else \
-        pip install "torch>=2.6.0"; \
-    fi && \
-    pip install -r requirements-base.txt
+        pip install "torch>=2.6.0" torchvision && \
+        pip install -r requirements-base.txt; \
+    fi
 
 # Pre-warm models so container startup is fast (layers cached independently)
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')" && \
