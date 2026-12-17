@@ -56,7 +56,7 @@ export function tokenize(text: string): string[] {
     const parts = raw.includes('-') ? [raw, ...raw.split('-')] : [raw]
     for (const p of parts) {
       if (!p || STOPWORDS.has(p)) continue
-      if (p.length < 2 && !/\d/.test(p)) continue
+      // Single letters stay: they distinguish "g virus" from "t virus".
       out.push(stem(p))
     }
   }
@@ -74,6 +74,8 @@ function tokensMatch(a: string, b: string): boolean {
 interface PreparedEntry {
   entry: DemoIndexEntry
   terms: Map<string, number>
+  /** Tokens of the first keyword: the entry's main subject, used to break ties. */
+  primary: Set<string>
   normalisedQuery: string
 }
 
@@ -84,7 +86,7 @@ export function prepareIndex(entries: DemoIndexEntry[]): PreparedEntry[] {
     for (const k of entry.keywords) {
       for (const t of tokenize(k)) terms.set(t, KEYWORD_WEIGHT)
     }
-    return { entry, terms, normalisedQuery: normalise(entry.query).replace(/\s+/g, ' ').trim() }
+    return { entry, terms, primary: new Set(tokenize(entry.keywords[0] ?? '')), normalisedQuery: normalise(entry.query).replace(/\s+/g, ' ').trim() }
   })
 }
 
@@ -93,7 +95,7 @@ export function rankMatches(input: string, index: PreparedEntry[]): MatchResult[
   const qTokens = [...new Set(tokenize(input))]
 
   return index
-    .map(({ entry, terms, normalisedQuery }) => {
+    .map(({ entry, terms, primary, normalisedQuery }) => {
       if (normalisedInput === normalisedQuery) return { entry, score: 1 }
       if (qTokens.length === 0) return { entry, score: 0 }
 
@@ -116,6 +118,8 @@ export function rankMatches(input: string, index: PreparedEntry[]): MatchResult[
       // raccoon city") shouldn't trigger a full stored answer.
       const coverage = matched / qTokens.length
       if (coverage < 0.6) score *= 0.6
+      // "jill" should prefer Jill's own record over one that merely mentions her.
+      if (qTokens.some((q) => primary.has(q))) score = Math.min(score + 0.05, 0.99)
       return { entry, score }
     })
     .sort((a, b) => b.score - a.score)

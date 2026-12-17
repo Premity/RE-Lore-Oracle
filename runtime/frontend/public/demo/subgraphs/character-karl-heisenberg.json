@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-karl-heisenberg","labels":["Character"],"name":"Karl Heisenberg","entity_type":"character"},{"id":"character-alcina-dimitrescu","labels":["Character"],"name":"Alcina Dimitrescu","entity_type":"character"}],"edges":[{"source":"character-alcina-dimitrescu","type":"MENTIONS","target":"character-karl-heisenberg"}]}

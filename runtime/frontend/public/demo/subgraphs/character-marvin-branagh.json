@@ -1,0 +1,1 @@
+{"nodes":[{"id":"character-marvin-branagh","labels":["Character"],"name":"Marvin Branagh","entity_type":"character"},{"id":"organization-raccoon-police-department","labels":["Organization"],"name":"Raccoon Police Department","entity_type":"organization"}],"edges":[{"source":"character-marvin-branagh","type":"MEMBER_OF","target":"organization-raccoon-police-department"}]}

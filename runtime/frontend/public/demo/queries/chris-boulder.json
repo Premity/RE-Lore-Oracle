@@ -1,0 +1,232 @@
+{
+  "id": "chris-boulder",
+  "query": "Why did Chris punch a boulder?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 11,
+      "detail": "entities: Chris"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 113,
+      "detail": "9 nodes · 11 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 47,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 142,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 2,
+      "detail": "3,027 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2151,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Chris\"]",
+    "rerank": [
+      {
+        "title": "Chris Redfield",
+        "section": "Kijuju Incident (2009)",
+        "score": 0.94,
+        "kept": true
+      },
+      {
+        "title": "Albert Wesker",
+        "section": "Uroboros Completion and Death (2009)",
+        "score": 0.82,
+        "kept": true
+      },
+      {
+        "title": "Albert Wesker",
+        "section": "Overview",
+        "score": 0.7,
+        "kept": true
+      },
+      {
+        "title": "Sheva Alomar",
+        "section": "Kijuju Incident",
+        "score": 0.26,
+        "kept": false
+      },
+      {
+        "title": "Kijuju",
+        "section": "Overview",
+        "score": 0.18,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "It's the most famous moment in **Resident Evil 5** (2009), and it happened in the final battle against **Albert Wesker**.\n\n**The setting.** In March 2009, **Chris Redfield** and his BSAA partner **Sheva Alomar** chased Wesker into an active **volcano** near **Kijuju**, West Africa. Wesker planned to spread the **Uroboros** virus across the world from a stealth bomber.\n\n**The punch.** During the fight, the ground gave way and separated Chris from Sheva. Wesker turned on the stranded Sheva. With a huge boulder blocking his way, Chris did the obvious thing: he **punched it**, over and over, until it shifted and he could get back to his partner. In the game it plays out as a button-mashing quick-time event.\n\n**The ending.** Together they weakened Wesker until the ground beneath him collapsed into the **lava**. As he rose one last time, Chris and Sheva fired **RPG-7s** from a BSAA helicopter and ended him for good.\n\n**Why it's famous.** Chris had become enormously muscular in RE5, and the scene was so over the top that \"Chris punches a boulder\" became one of gaming's best-known memes. Fans still bring it up whenever Chris appears.",
+  "sources": [
+    {
+      "entity_id": "character-chris-redfield",
+      "title": "Chris Redfield",
+      "section": "Kijuju Incident (2009)",
+      "snippet": "He did his best to fight Wesker on his own, but soon Wesker diverted his attention to a stranded Alomar, forcing Redfield to punch a huge boulder to bridge the gap between them and regroup.",
+      "source_url": "https://residentevil.fandom.com/wiki/Chris_Redfield",
+      "score": 0.94
+    },
+    {
+      "entity_id": "character-albert-wesker",
+      "title": "Albert Wesker",
+      "section": "Uroboros Completion and Death (2009)",
+      "snippet": "The fight across the volcano was put to a close when a BSAA helicopter picked up Redfield and Alomar, who were able to use RPG-7s to create an explosion that incinerated him after he fell into the…",
+      "source_url": "https://residentevil.fandom.com/wiki/Albert_Wesker",
+      "score": 0.82
+    },
+    {
+      "entity_id": "character-albert-wesker",
+      "title": "Albert Wesker",
+      "section": "Overview",
+      "snippet": "He was killed in March 2009 during a BSAA operation which uncovered his role in a doomsday project dubbed Uroboros.",
+      "source_url": "https://residentevil.fandom.com/wiki/Albert_Wesker",
+      "score": 0.7
+    }
+  ],
+  "images": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-chris-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Chris Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sheva-alomar",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sheva Alomar",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-albert-wesker",
+        "labels": [
+          "Character"
+        ],
+        "name": "Albert Wesker",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-jill-valentine",
+        "labels": [
+          "Character"
+        ],
+        "name": "Jill Valentine",
+        "entity_type": "character"
+      },
+      {
+        "id": "location-kijuju",
+        "labels": [
+          "Location"
+        ],
+        "name": "Kijuju",
+        "entity_type": "location"
+      },
+      {
+        "id": "virus-uroboros-virus",
+        "labels": [
+          "Virus"
+        ],
+        "name": "Uroboros Virus",
+        "entity_type": "virus"
+      },
+      {
+        "id": "organization-bioterrorism-security-assessment-alliance",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Bioterrorism Security Assessment Alliance",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-tricell",
+        "labels": [
+          "Organization"
+        ],
+        "name": "TRICELL",
+        "entity_type": "organization"
+      },
+      {
+        "id": "game-resident-evil-5",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 5",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-chris-redfield",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "ENCOUNTERS",
+        "target": "character-albert-wesker"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "MEMBER_OF",
+        "target": "organization-bioterrorism-security-assessment-alliance"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "MENTIONS",
+        "target": "virus-uroboros-virus"
+      },
+      {
+        "source": "virus-uroboros-virus",
+        "type": "CREATED_BY",
+        "target": "organization-tricell"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "LOCATED_IN",
+        "target": "location-kijuju"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "MENTIONS",
+        "target": "character-jill-valentine"
+      },
+      {
+        "source": "character-chris-redfield",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "character-sheva-alomar",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      },
+      {
+        "source": "character-albert-wesker",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-5"
+      }
+    ]
+  }
+}

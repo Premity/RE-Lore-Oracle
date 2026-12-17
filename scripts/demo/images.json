@@ -1,21 +1,201 @@
 {
   "_comment": "Images downloaded by `python scripts/demo/wiki.py fetch-images` into runtime/frontend/public/demo/images/<id>.webp. Captions live in the query JSON files.",
   "images": [
-    { "id": "jill-re1-concept", "file": "RE1JillConceptArtwork.png" },
-    { "id": "jill-remake-2002", "file": "Jill Full RE1make.png" },
-    { "id": "jill-re3-1999", "file": "Re3 jill valentine render by allan valentine d5w.png" },
-    { "id": "jill-re5-bsaa", "file": "Jill Valentine Official Art.png" },
-    { "id": "jill-re5-battlesuit", "file": "JillDLC.png" },
-    { "id": "jill-revelations", "file": "Jill Valentine Revelations render.png" },
-    { "id": "jill-re3-2020", "file": "RE3R Jill Remake Costume.png" },
-
-    { "id": "tyrant-concept-okamoto", "file": "Okamoto-tyrant.jpg" },
-    { "id": "tyrant-development-chart", "file": "Tyrantdevelopmentchartdarkside.webp" },
-    { "id": "tyrant-t002", "file": "Resident Evil 1 HD Tyrant.png" },
-    { "id": "tyrant-mr-x-re2-2019", "file": "T-501 Tyrant.png" },
-    { "id": "tyrant-super-re2-2019", "file": "Super Tyrant REmake2.jpg" },
-    { "id": "nemesis-re3-1999", "file": "Nemesis-T Type.png" },
-    { "id": "nemesis-re3-2020", "file": "RE3 remake Nemesis key visual.png" },
-    { "id": "tyrant-damnation", "file": "TyrantDamnation.jpg" }
+    {
+      "id": "jill-re1-concept",
+      "file": "RE1JillConceptArtwork.png"
+    },
+    {
+      "id": "jill-remake-2002",
+      "file": "Jill Full RE1make.png"
+    },
+    {
+      "id": "jill-re3-1999",
+      "file": "Re3 jill valentine render by allan valentine d5w.png"
+    },
+    {
+      "id": "jill-re5-bsaa",
+      "file": "Jill Valentine Official Art.png"
+    },
+    {
+      "id": "jill-re5-battlesuit",
+      "file": "JillDLC.png"
+    },
+    {
+      "id": "jill-revelations",
+      "file": "Jill Valentine Revelations render.png"
+    },
+    {
+      "id": "jill-re3-2020",
+      "file": "RE3R Jill Remake Costume.png"
+    },
+    {
+      "id": "tyrant-concept-okamoto",
+      "file": "Okamoto-tyrant.jpg"
+    },
+    {
+      "id": "tyrant-development-chart",
+      "file": "Tyrantdevelopmentchartdarkside.webp"
+    },
+    {
+      "id": "tyrant-t002",
+      "file": "Resident Evil 1 HD Tyrant.png"
+    },
+    {
+      "id": "tyrant-mr-x-re2-2019",
+      "file": "T-501 Tyrant.png"
+    },
+    {
+      "id": "tyrant-super-re2-2019",
+      "file": "Super Tyrant REmake2.jpg"
+    },
+    {
+      "id": "nemesis-re3-1999",
+      "file": "Nemesis-T Type.png"
+    },
+    {
+      "id": "nemesis-re3-2020",
+      "file": "RE3 remake Nemesis key visual.png"
+    },
+    {
+      "id": "tyrant-damnation",
+      "file": "TyrantDamnation.jpg"
+    },
+    {
+      "id": "leon-re2-1998",
+      "file": "Resident Evil 2 - Leon Scott Kennedy render.png"
+    },
+    {
+      "id": "leon-re2-2019",
+      "file": "RE2 remake Leon main render.jpg"
+    },
+    {
+      "id": "leon-re4",
+      "file": "Resident Evil 4 - Leon Scott Kennedy with jacket render.png"
+    },
+    {
+      "id": "leon-degeneration",
+      "file": "Resident Evil Degeneration - Leon Scott Kennedy render.jpg"
+    },
+    {
+      "id": "leon-re6",
+      "file": "Leon S. Kennedy - Biohazard 6.png"
+    },
+    {
+      "id": "leon-infinite-darkness",
+      "file": "Leon Scott Kennedy Infinite Darkness (Full Render).png"
+    },
+    {
+      "id": "leon-requiem-concept",
+      "file": "Resident-Evil-Requiem-Concept-Art LeonSKennedy.jpg"
+    },
+    {
+      "id": "chris-re1-concept",
+      "file": "RE1ChrisConceptArtwork.png"
+    },
+    {
+      "id": "chris-remake-2002",
+      "file": "Chris Full RE1make.png"
+    },
+    {
+      "id": "chris-code-veronica",
+      "file": "Resident Evil CODE Veronica Chris Redfield render 01 alpha.png"
+    },
+    {
+      "id": "chris-re5",
+      "file": "Resident Evil 5 Chris Redfield render 01 alpha.png"
+    },
+    {
+      "id": "chris-re6",
+      "file": "Resident Evil 6 Chris Redfield render 01 alpha.png"
+    },
+    {
+      "id": "chris-re7-not-a-hero",
+      "file": "Resident-Evil-7-DLC-Not-a-Hero-Render.png"
+    },
+    {
+      "id": "chris-village",
+      "file": "Village - Chris Redfield render.png"
+    },
+    {
+      "id": "claire-re2-1998",
+      "file": "Resident Evil 2 - Claire Redfield render.png"
+    },
+    {
+      "id": "claire-re2-2019",
+      "file": "RE2 remake Claire main render.jpg"
+    },
+    {
+      "id": "claire-code-veronica",
+      "file": "Resident Evil CODE Veronica - Claire Redfield render (front).png"
+    },
+    {
+      "id": "claire-degeneration",
+      "file": "Resident Evil Degeneration - Claire Redfield render.png"
+    },
+    {
+      "id": "claire-revelations-2",
+      "file": "Resident Evil Revelations 2 - Claire Redfield render.png"
+    },
+    {
+      "id": "claire-infinite-darkness",
+      "file": "Claire Redfield Infinite Darkness (Full Render).png"
+    },
+    {
+      "id": "claire-death-island",
+      "file": "Claire - Death Island Render.png"
+    },
+    {
+      "id": "licker-re2-concept",
+      "file": "RE2LickerConceptA.png"
+    },
+    {
+      "id": "licker-re2-2019",
+      "file": "REmake 2 Licker Render.png"
+    },
+    {
+      "id": "licker-beta",
+      "file": "Licker β.jpg"
+    },
+    {
+      "id": "dimitrescu-render",
+      "file": "Alcina Dimitrescu render.jpg"
+    },
+    {
+      "id": "dimitrescu-concept",
+      "file": "RE8 LadyDimitrescu Concept.jpg"
+    },
+    {
+      "id": "dimitrescu-mutated-concept",
+      "file": "Mutated Dimitrescu Concept Art.jpg"
+    },
+    {
+      "id": "dimitrescu-mutated",
+      "file": "MutatedDimitrescu.png"
+    },
+    {
+      "id": "rpd-entrance-1998",
+      "file": "R11001.JPG"
+    },
+    {
+      "id": "rpd-main-hall-1998",
+      "file": "BH 2 PART1 309.jpeg"
+    },
+    {
+      "id": "rpd-exterior-2019",
+      "file": "Raccoon Police Dept outside - Resident Evil 2 remake.png"
+    },
+    {
+      "id": "rpd-main-hall-2020",
+      "file": "RE3 RPD Main Hall 2.png"
+    },
+    {
+      "id": "rpd-ruins-requiem",
+      "file": "RPDResidentEvilRequiem.png"
+    },
+    {
+      "id": "rpd-main-hall-requiem",
+      "file": "RE9 RPD Main Hall.png"
+    }
   ]
 }

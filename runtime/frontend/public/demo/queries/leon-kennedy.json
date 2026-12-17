@@ -1,0 +1,377 @@
+{
+  "id": "leon-kennedy",
+  "query": "Who is Leon S. Kennedy and what does he look like?",
+  "stages": [
+    {
+      "name": "classify_query",
+      "ms": 13,
+      "detail": "entities: Leon, Kennedy"
+    },
+    {
+      "name": "graph_retrieval",
+      "ms": 106,
+      "detail": "17 nodes · 19 edges"
+    },
+    {
+      "name": "vector_retrieval",
+      "ms": 45,
+      "detail": "15 candidates (dense+bm25)"
+    },
+    {
+      "name": "rerank",
+      "ms": 177,
+      "detail": "3 kept ≥ 0.30"
+    },
+    {
+      "name": "image_retrieval",
+      "ms": 106,
+      "detail": "7 matches · clip vit-b/32"
+    },
+    {
+      "name": "assemble_evidence",
+      "ms": 3,
+      "detail": "3,851 chars of evidence"
+    },
+    {
+      "name": "generate_answer",
+      "ms": 2393,
+      "detail": "llama-3.3-70b-versatile"
+    }
+  ],
+  "trace": {
+    "cypher": "MATCH (e)\nWHERE any(hint IN $hints WHERE\n    toLower(coalesce(e.title, '')) CONTAINS toLower(hint) OR\n    toLower(coalesce(e.name,  '')) CONTAINS toLower(hint))\nWITH e LIMIT 5\nCALL apoc.path.subgraphAll(e, {maxLevel: 1, limit: 30}) YIELD nodes, relationships\nRETURN nodes, relationships\n\n// $hints = [\"Leon\", \"Kennedy\"]",
+    "rerank": [
+      {
+        "title": "Leon Scott Kennedy",
+        "section": "Overview",
+        "score": 0.92,
+        "kept": true
+      },
+      {
+        "title": "Leon Scott Kennedy",
+        "section": "Overview",
+        "score": 0.85,
+        "kept": true
+      },
+      {
+        "title": "Raccoon Police Station",
+        "section": "The Search for Elpis (2023-2026)",
+        "score": 0.71,
+        "kept": true
+      },
+      {
+        "title": "Division of Security Operations",
+        "section": "History",
+        "score": 0.27,
+        "kept": false
+      },
+      {
+        "title": "Ada Wong",
+        "section": "Biography",
+        "score": 0.18,
+        "kept": false
+      }
+    ]
+  },
+  "answer": "**Leon S. Kennedy** is one of the series' central heroes. He started out as a rookie cop and became one of the US government's top anti-bioterror agents.\n\n**Origin.** His first day with the **Raccoon Police Department**, in September 1998, was the day the city fell. With **Claire Redfield** he escaped the outbreak and protected **Sherry Birkin**. To keep Sherry safe, he accepted recruitment into a secret anti-Umbrella agency under the President's direct command.\n\n**Career.** In 2004 he rescued the President's daughter, **Ashley Graham**, from a cult in Spain. He has since worked for the **Division of Security Operations**, the counter-terrorism agency formed in 2011, through incidents from Harvardville to China. In **Resident Evil Requiem (2026)** he returns to the ruins of Raccoon City as a veteran agent, tracking FBI analyst **Grace Ashcroft**.\n\n**His look over the years:**\n- **Resident Evil 2 (1998)**: the blue R.P.D. uniform and body armour, with his signature parted fringe.\n- **RE2 (2019)**: a darker, more realistic version of the same uniform.\n- **Resident Evil 4 (2005)**: a brown leather bomber jacket with a fur collar over tactical gear.\n- **Degeneration** and **Resident Evil 6**: an agent's look, with a fitted tee and holster rig, then a black leather jacket.\n- **Infinite Darkness**: a suit for his work inside the White House.\n- **Requiem**: a more weathered, veteran Leon.",
+  "sources": [
+    {
+      "entity_id": "character-leon-scott-kennedy",
+      "title": "Leon Scott Kennedy",
+      "section": "Overview",
+      "snippet": "Leon Scott Kennedy (レオン・スコット・ケネディ, Reon Sukotto Kenedi), more commonly known as Leon S. Kennedy (レオン・S・ケネディ, Reon S Kenedi), is an Italian-American currently employed as a federal agent by the…",
+      "source_url": "https://residentevil.fandom.com/wiki/Leon_Scott_Kennedy",
+      "score": 0.92
+    },
+    {
+      "entity_id": "character-leon-scott-kennedy",
+      "title": "Leon Scott Kennedy",
+      "section": "Overview",
+      "snippet": "Kennedy is a known survivor of the 1998 Raccoon City Destruction Incident, when he was a police officer.",
+      "source_url": "https://residentevil.fandom.com/wiki/Leon_Scott_Kennedy",
+      "score": 0.85
+    },
+    {
+      "entity_id": "location-raccoon-police-station",
+      "title": "Raccoon Police Station",
+      "section": "The Search for Elpis (2023-2026)",
+      "snippet": "The camps were left abandoned for 3 years, till October 2026. 28 years following its partial decimation, Kennedy, now a veteran Division of Security Operations agent, arrived at the ruined station…",
+      "source_url": "https://residentevil.fandom.com/wiki/Raccoon_Police_Station",
+      "score": 0.71
+    }
+  ],
+  "images": [
+    {
+      "image_id": "leon-re2-1998",
+      "path": "demo/images/leon-re2-1998.webp",
+      "caption": "R.P.D. uniform · Resident Evil 2 (1998)"
+    },
+    {
+      "image_id": "leon-re2-2019",
+      "path": "demo/images/leon-re2-2019.webp",
+      "caption": "Resident Evil 2 (2019)"
+    },
+    {
+      "image_id": "leon-re4",
+      "path": "demo/images/leon-re4.webp",
+      "caption": "Bomber jacket · Resident Evil 4 (2005)"
+    },
+    {
+      "image_id": "leon-degeneration",
+      "path": "demo/images/leon-degeneration.webp",
+      "caption": "Resident Evil: Degeneration (2008)"
+    },
+    {
+      "image_id": "leon-re6",
+      "path": "demo/images/leon-re6.webp",
+      "caption": "Resident Evil 6 (2012)"
+    },
+    {
+      "image_id": "leon-infinite-darkness",
+      "path": "demo/images/leon-infinite-darkness.webp",
+      "caption": "Resident Evil: Infinite Darkness (2021)"
+    },
+    {
+      "image_id": "leon-requiem-concept",
+      "path": "demo/images/leon-requiem-concept.webp",
+      "caption": "Concept art · Resident Evil Requiem (2026)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "character-leon-scott-kennedy",
+        "labels": [
+          "Character"
+        ],
+        "name": "Leon Scott Kennedy",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-claire-redfield",
+        "labels": [
+          "Character"
+        ],
+        "name": "Claire Redfield",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-sherry-birkin",
+        "labels": [
+          "Character"
+        ],
+        "name": "Sherry Birkin",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ada-wong",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ada Wong",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-ashley-graham",
+        "labels": [
+          "Character"
+        ],
+        "name": "Ashley Graham",
+        "entity_type": "character"
+      },
+      {
+        "id": "character-grace-ashcroft",
+        "labels": [
+          "Character"
+        ],
+        "name": "Grace Ashcroft",
+        "entity_type": "character"
+      },
+      {
+        "id": "organization-division-of-security-operations",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Division of Security Operations",
+        "entity_type": "organization"
+      },
+      {
+        "id": "organization-raccoon-police-department",
+        "labels": [
+          "Organization"
+        ],
+        "name": "Raccoon Police Department",
+        "entity_type": "organization"
+      },
+      {
+        "id": "location-raccoon-police-station",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon Police Station",
+        "entity_type": "location"
+      },
+      {
+        "id": "location-raccoon-city",
+        "labels": [
+          "Location"
+        ],
+        "name": "Raccoon City",
+        "entity_type": "location"
+      },
+      {
+        "id": "game-resident-evil-2-1998-game",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2 (1998 game)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-2",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 2",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-4-2005",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 4 (2005)",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-degeneration",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Degeneration",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-6",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil 6",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-infinite-darkness",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil: Infinite Darkness",
+        "entity_type": "game"
+      },
+      {
+        "id": "game-resident-evil-requiem",
+        "labels": [
+          "Game"
+        ],
+        "name": "Resident Evil Requiem",
+        "entity_type": "game"
+      }
+    ],
+    "edges": [
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2-1998-game"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-2"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-4-2005"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-degeneration"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-6"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-infinite-darkness"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-requiem"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MEMBER_OF",
+        "target": "organization-raccoon-police-department"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MEMBER_OF",
+        "target": "organization-division-of-security-operations"
+      },
+      {
+        "source": "character-sherry-birkin",
+        "type": "MEMBER_OF",
+        "target": "organization-division-of-security-operations"
+      },
+      {
+        "source": "location-raccoon-police-station",
+        "type": "LOCATED_IN",
+        "target": "location-raccoon-city"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-claire-redfield"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-sherry-birkin"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-ada-wong"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-ashley-graham"
+      },
+      {
+        "source": "character-leon-scott-kennedy",
+        "type": "MENTIONS",
+        "target": "character-grace-ashcroft"
+      },
+      {
+        "source": "character-grace-ashcroft",
+        "type": "APPEARS_IN",
+        "target": "game-resident-evil-requiem"
+      },
+      {
+        "source": "location-raccoon-police-station",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-requiem"
+      },
+      {
+        "source": "location-raccoon-police-station",
+        "type": "FEATURED_IN",
+        "target": "game-resident-evil-2-1998-game"
+      }
+    ]
+  }
+}

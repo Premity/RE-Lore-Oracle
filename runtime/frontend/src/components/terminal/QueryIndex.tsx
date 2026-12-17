@@ -20,7 +20,7 @@ export default function QueryIndex({ queries, active, onSelect, disabled }: Prop
   return (
     <nav aria-label="Case files" className="flex flex-col h-full gap-1 text-xs">
       <p className="text-term-amber mb-2">&gt; QUERY_INDEX</p>
-      <ul className="flex flex-col gap-0.5 overflow-y-auto min-h-0">
+      <ul className="flex-1 flex flex-col gap-0.5 overflow-y-auto min-h-0 pr-1">
         {queries.map((q, i) => {
           const isActive = q.query === active
           return (
@@ -42,7 +42,7 @@ export default function QueryIndex({ queries, active, onSelect, disabled }: Prop
           )
         })}
       </ul>
-      <dl className="mt-auto pt-3 border-t border-dashed border-term-line text-term-dim leading-6 grid grid-cols-[auto_1fr] gap-x-2">
+      <dl className="shrink-0 mt-3 pt-3 border-t border-dashed border-term-line text-term-dim leading-6 grid grid-cols-[auto_1fr] gap-x-2">
         {STACK.map(([k, v]) => (
           <div key={k} className="contents">
             <dt>{k.padEnd(6, '.')}</dt>

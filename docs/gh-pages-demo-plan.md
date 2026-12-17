@@ -131,3 +131,11 @@ A static demo of RE Lore Oracle on GitHub Pages. It has no backend: every answer
 - The relation map re-fits when its panel resizes, and the boot-screen pipeline diagram no longer overflows.
 - Regression (headless): all 14 queries replay, all 15 images load, select → expand works, the mobile layout is fine, and there are no console errors.
 
+**Batch 2 — fan questions** (23 questions total)
+- Nine everyday questions now sit at the top of the index: Leon, Chris, Claire, Lickers, Lady Dimitrescu, the RPD, the t-Virus, game order and the boulder. As before, each is checked against the wiki.
+- Image questions include a visual phrase ("what does he look like", "show me pictures") so they match what the live pipeline does: its image search is conditional on wording (option C).
+- Images: 49 in total (about 2.2 MB). Graph: 124 entities and 294 relations.
+- Matcher: a small bonus for matching an entry's primary keyword, so "jill" goes to Jill's own question, and single letters are kept so "g virus" doesn't match the t-Virus.
+- Markdown: a lead-in line followed by list items in the same block now renders as a list.
+- The favicon has a transparent background, with PNG versions (32 px and a 180 px apple-touch-icon) alongside the SVG.
+

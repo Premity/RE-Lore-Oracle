@@ -49,28 +49,42 @@ export default function Markdown({ text, className = '', tone = 'terminal' }: { 
   const blocks = text.split(/\n{2,}/)
   return (
     <div className={`space-y-3 ${className}`}>
-      {blocks.map((block, bi) => {
-        const lines = block.split('\n')
-        const isList = lines.every((l) => /^\s*(-|\*|\d+\.)\s+/.test(l))
-        if (isList) {
-          const ordered = /^\s*\d+\./.test(lines[0])
-          const items = lines.map((l, li) => (
-            <li key={li}>{!ordered && <span className={t.bullet} aria-hidden="true">› </span>}{renderInline(l.replace(/^\s*(-|\*|\d+\.)\s+/, ''), `${bi}-${li}`, tone)}</li>
-          ))
-          return ordered
-            ? <ol key={bi} className={`list-decimal pl-6 space-y-1 ${t.marker}`}>{items}</ol>
-            : <ul key={bi} className="pl-1 space-y-1">{items}</ul>
+      {blocks.flatMap((block, bi) => {
+        // A block can mix a lead-in line ("**His look:**") with list items,
+        // so split it into runs of list and non-list lines.
+        const BULLET = /^\s*(-|\*|\d+\.)\s+/
+        const runs: { list: boolean; lines: string[] }[] = []
+        for (const line of block.split('\n')) {
+          const list = BULLET.test(line)
+          const last = runs[runs.length - 1]
+          if (last && last.list === list) last.lines.push(line)
+          else runs.push({ list, lines: [line] })
         }
-        return (
-          <p key={bi} className="whitespace-pre-wrap">
-            {lines.map((l, li) => (
-              <Fragment key={li}>
-                {li > 0 && '\n'}
-                {renderInline(l, `${bi}-${li}`, tone)}
-              </Fragment>
-            ))}
-          </p>
-        )
+        return runs.map((run, ri) => {
+          const key = `${bi}-${ri}`
+          if (run.list) {
+            const ordered = /^\s*\d+\./.test(run.lines[0])
+            const items = run.lines.map((l, li) => (
+              <li key={li}>
+                {!ordered && <span className={t.bullet} aria-hidden="true">› </span>}
+                {renderInline(l.replace(BULLET, ''), `${key}-${li}`, tone)}
+              </li>
+            ))
+            return ordered
+              ? <ol key={key} className={`list-decimal pl-6 space-y-1 ${t.marker}`}>{items}</ol>
+              : <ul key={key} className="pl-1 space-y-1">{items}</ul>
+          }
+          return (
+            <p key={key} className="whitespace-pre-wrap">
+              {run.lines.map((l, li) => (
+                <Fragment key={li}>
+                  {li > 0 && '\n'}
+                  {renderInline(l, `${key}-${li}`, tone)}
+                </Fragment>
+              ))}
+            </p>
+          )
+        })
       })}
     </div>
   )
