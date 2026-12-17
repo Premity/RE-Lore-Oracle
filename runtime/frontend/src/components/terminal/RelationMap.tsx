@@ -277,7 +277,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
   const types = [...new Set(activeGraph?.nodes.map((n) => typeOf(n.labels)) ?? [])]
 
   return (
-    <div className="flex flex-col h-full min-h-0 text-xs">
+    <div className="flex flex-col h-full min-h-0 overflow-hidden text-xs">
       <div className="flex items-baseline justify-between gap-2 mb-2">
         <p className="text-term-amber">&gt; RELATION_MAP</p>
         <div className="flex items-baseline gap-3">
@@ -299,7 +299,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
 
       {/* Hidden (not unmounted) when collapsed, so Cytoscape keeps its state; the
           ResizeObserver re-fits or re-lays it out when it becomes visible again. */}
-      <div id="relation-map-canvas" className={`relative flex-1 min-h-[200px] border border-term-line ${mapOpen ? '' : 'hidden'}`}>
+      <div id="relation-map-canvas" className={`relative flex-1 min-h-[120px] border border-term-line ${mapOpen ? '' : 'hidden'}`}>
         <div ref={containerRef} className="absolute inset-0" role="img" aria-label="Knowledge graph of entities related to the answer" />
         {!activeGraph && (
           <p className="absolute inset-0 grid place-items-center text-term-muted px-4 text-center">
@@ -343,7 +343,7 @@ export default function RelationMap({ onAsk, disabled }: Props) {
       )}
 
       {node && activeGraph ? (
-        <div className={`mt-2 border border-term-line p-2.5 overflow-y-auto min-h-0 ${mapOpen ? 'max-h-[45%] shrink-0' : 'flex-1'}`}>
+        <div className={`mt-2 border border-term-line p-2.5 overflow-y-auto min-h-0 ${mapOpen ? 'max-h-[45%] min-h-[88px]' : 'flex-1'}`}>
           <EntityRecordPanel
             node={node}
             graph={activeGraph}
