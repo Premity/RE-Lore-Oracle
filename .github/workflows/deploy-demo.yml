@@ -1,11 +1,12 @@
 # Builds the static demo (stored responses, no backend) and publishes it to
 # the gh-pages branch, which GitHub Pages serves.
 # Only runs on the fork that hosts the demo, so it is inert on upstream.
+# App work happens on main and is merged into this branch to redeploy.
 name: Deploy demo to GitHub Pages
 
 on:
   push:
-    branches: [main, feature/gh-pages-demo]
+    branches: [feature/gh-pages-demo]  # deploys only from the deployment branch, never main
     paths:
       - runtime/frontend/**
       - .github/workflows/deploy-demo.yml
